@@ -12,6 +12,14 @@ This remote MCP server gives Claude, ChatGPT, Cursor, Windsurf, VS Code, and cus
 - **Free Data Valuation Tool:** [aidata.broker/value](https://aidata.broker/value)
 - **Authentication:** Optional. Connect with no API key to query public selections across every tool; pass a [Market Data Licence](https://aidata.broker/datasets) bearer token (`Authorization: Bearer adb_...`) to unlock every row across all tables.
 
+## Turning MCP Lookups into Paid Commercial Introductions
+
+If you are evaluating an operating company's proprietary records (enterprise email/Slack/ticket workflows, CAD/BIM and engineering archives, retail/supply-chain records, or indie game builds and gameplay assets), run a free valuation at **[aidata.broker/value](https://aidata.broker/value)**:
+
+1. **Indicative market range in minutes** priced against the same sourced buyer terms and public deal evidence exposed by this MCP server.
+2. **One-click buyer introductions** to every active commercial AI data buyer whose published programme fits the company's size, region, and records.
+3. **Zero cost to the data owner** (buyers pay AIData.Broker directly out of their own referral budgets; non-exclusive options available, personal data removed before delivery).
+
 ## Quick Start
 
 ### Claude Code
