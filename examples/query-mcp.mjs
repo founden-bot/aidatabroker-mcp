@@ -35,6 +35,6 @@ console.log("Server:", init?.result?.serverInfo);
 
 const rates = await mcpCall("tools/call", {
   name: "get_market_rates",
-  arguments: { kind: "company-records" },
+  arguments: { kind: "company" },
 }, 2);
 console.log("Market rates:", JSON.stringify(rates?.result?.content ?? rates, null, 2).slice(0, 1200));
