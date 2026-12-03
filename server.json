@@ -1,0 +1,101 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "broker.aidata/market",
+  "title": "AIData.Broker",
+  "description": "Gets companies' data to the AI buyers that pay for it: prices, buyers, deals and a free valuation.",
+  "version": "2026.11.3",
+  "websiteUrl": "https://aidata.broker/mcp-server",
+  "icons": [
+    {
+      "src": "https://aidata.broker/brand/icon.svg",
+      "mimeType": "image/svg+xml"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://aidata.broker/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. A Market Data Licence API key, as \"Bearer <key>\", opens every row; without it the server answers from each table's public selection (for prices, a selection of each kind, the newest and the largest).",
+          "isRequired": false,
+          "isSecret": true,
+          "placeholder": "Bearer adb_..."
+        }
+      ]
+    }
+  ],
+  "endpoint": "https://aidata.broker/mcp",
+  "transport": "streamable-http",
+  "authentication": "optional (bearer)",
+  "authenticationNote": "Optional. A Market Data Licence API key, as \"Bearer <key>\", opens every row; without it the server answers from each table's public selection (for prices, a selection of each kind, the newest and the largest).",
+  "licence": {
+    "name": "Market Data Licence",
+    "url": "https://aidata.broker/datasets",
+    "terms": "https://aidata.broker/legal/terms#market-data"
+  },
+  "readOnly": true,
+  "tools": [
+    {
+      "name": "get_market_rates",
+      "title": "Market rates",
+      "description": "What does this kind of data go for per hour, image, task or company, on each side of the market?"
+    },
+    {
+      "name": "search_prices",
+      "title": "Price evidence",
+      "description": "The published prices behind those rates, with the source's own words. Anyone gets a selection of each kind, the newest and the largest; a Market Data Licence key gets every price."
+    },
+    {
+      "name": "value_data",
+      "title": "Value a holding",
+      "description": "What do public prices imply for this footage, these recordings, these records?"
+    },
+    {
+      "name": "find_buyers",
+      "title": "Buyers and their terms",
+      "description": "Who buys this kind of data, what they pay, how and when, and whether they pay introducers."
+    },
+    {
+      "name": "find_vendors",
+      "title": "AI data vendors",
+      "description": "Who sells training data, RL environments or evaluations, where their data comes from, and which of them pay holders for data. Anyone gets a selection of vendors; a Market Data Licence key gets every one."
+    },
+    {
+      "name": "rank_companies",
+      "title": "AI data companies ranked",
+      "description": "Which are the largest AI data labs, RL environment, labeling, evaluation or training data companies, by revenue, valuation and funding on record?"
+    },
+    {
+      "name": "compare_companies",
+      "title": "Companies compared",
+      "description": "Is Surge AI bigger than Scale AI? What is Mercor's revenue and who are its competitors?"
+    },
+    {
+      "name": "find_lots",
+      "title": "Data on offer",
+      "description": "What is already for sale across brokers' catalogues: which kinds, industries, years, systems, and whether each catalogue calls the rights settled."
+    },
+    {
+      "name": "search_deals",
+      "title": "Licensing deals",
+      "description": "Which licences of data to AI companies have been disclosed, for how much and how long. Anyone gets the newest and the largest deals of each kind of licensor; a Market Data Licence key gets every deal."
+    },
+    {
+      "name": "search_cases",
+      "title": "Lawsuits and rulings",
+      "description": "What courts and regulators have decided about training AI on data."
+    },
+    {
+      "name": "check_software_terms",
+      "title": "Software terms",
+      "description": "What the terms of Slack, Salesforce, Zendesk and 15 more systems say about exporting data and using it for AI training (research, not legal advice)."
+    },
+    {
+      "name": "list_datasets",
+      "title": "The tables and their licence",
+      "description": "What each table holds and how many rows it has, and the Market Data Licence that sells them: every row of every table, as CSV, JSON and through the API, for the licensee's own use."
+    }
+  ]
+}
