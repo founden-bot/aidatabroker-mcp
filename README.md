@@ -68,6 +68,22 @@ Go to **Settings -> Apps & Connectors -> Advanced settings (Developer mode)**, c
 - **Zero-Dependency Python MCP Client:** [`examples/python-rates-benchmark.py`](examples/python-rates-benchmark.py)
 - **Node.js ESM Client:** [`examples/query-mcp.mjs`](examples/query-mcp.mjs)
 
+### 7. Python Client & CLI (`aidata-broker`)
+Install directly from GitHub (zero external dependencies, Python 3.9+):
+```bash
+pip install git+https://github.com/founden-bot/aidatabroker-mcp.git
+aidata-broker rates --kind video
+aidata-broker buyers --kind source-code
+aidata-broker terms Slack
+```
+```python
+from aidata_broker import AIDataBrokerClient
+
+client = AIDataBrokerClient()  # or AIDataBrokerClient(api_key="adb_...")
+print(client.get_market_rates(kind="video"))
+print(client.find_buyers(kind="company-records"))
+```
+
 ---
 
 ## Live Tools (30 Read-Only Tools)
