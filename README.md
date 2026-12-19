@@ -66,6 +66,7 @@ Go to **Settings -> Apps & Connectors -> Advanced settings (Developer mode)**, c
 - **Anthropic Claude Python SDK (native MCP):** [`examples/anthropic-claude-mcp.py`](examples/anthropic-claude-mcp.py)
 - **OpenAI Responses API / Agents SDK:** [`examples/openai-agents-mcp.py`](examples/openai-agents-mcp.py)
 - **Zero-Dependency Python MCP Client:** [`examples/python-rates-benchmark.py`](examples/python-rates-benchmark.py)
+- **Interactive Jupyter / Google Colab Notebook:** [`examples/ai-training-data-market-benchmarks.ipynb`](examples/ai-training-data-market-benchmarks.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/aidatabroker-mcp/blob/main/examples/ai-training-data-market-benchmarks.ipynb)
 - **Node.js ESM Client:** [`examples/query-mcp.mjs`](examples/query-mcp.mjs)
 
 ### 7. Python Client & CLI (`aidata-broker`)
