@@ -111,6 +111,19 @@ print(client.find_buyers(kind="company-records"))
 
 ---
 
+## Machine & Agent Discovery Protocols
+
+AIData.Broker exposes standardized machine-readable endpoints for MCP clients, A2A agents, DNS-first resolvers, and LLM crawlers:
+
+- **MCP Streamable HTTP:** `https://aidata.broker/mcp` (Official MCP Registry `broker.aidata/market` v2026.12.13)
+- **A2A Agent Card (v0.3 + v1.0):** `https://aidata.broker/.well-known/agent-card.json` ([A2A Directory](https://a2a.directory/agents/aidata-broker) | [A2A Registry](https://www.a2a-registry.org/agent/broker.aidata.aidatabroker))
+- **AgentRoot DNS Manifest:** `https://aidata.broker/.well-known/agentroot.json` (`_agentroot.aidata.broker` TXT)
+- **AID DNS Discovery:** `_agent.aidata.broker` TXT (`v=aid1;u=https://aidata.broker/mcp;p=mcp`)
+- **OpenAPI 3.1 & RFC 9727 Catalog:** `https://aidata.broker/datasets/openapi.json` | `https://aidata.broker/.well-known/api-catalog` ([Postman Public Workspace](https://www.postman.com/aidatabroker-3874471/aidata-broker-ai-training-data-market-api-mcp))
+- **LLM Documentation Indexes:** `https://aidata.broker/llms.txt` | `https://aidata.broker/llms-full.txt` ([Context7](https://context7.com/founden-bot/aidatabroker-mcp))
+
+---
+
 ## Data Licensing & Attribution
 
 When citing figures returned by this server, attribute **AIData.Broker**, the canonical page link, and the primary source publication. The underlying market tables are proprietary commercial research sold under the [AIData.Broker Market Data Licence](https://aidata.broker/legal/terms#market-data); this repository's client code, manifests, and examples are MIT-licensed.
