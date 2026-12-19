@@ -1,0 +1,13 @@
+{
+  "name": "aidata-broker",
+  "version": "2026.12.13",
+  "description": "30 read-only MCP tools for AI training data prices, buyer programmes, disclosed deals, rights checks, and free dataset valuations via AIData.Broker.",
+  "mcpServers": {
+    "aidatabroker": {
+      "url": "https://aidata.broker/mcp",
+      "type": "http",
+      "timeout": 60000
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
