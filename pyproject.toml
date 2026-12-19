@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aidata-broker"
+version = "2026.12.13"
+description = "Official Python client and CLI for AIData.Broker: query AI training data market rates, buyer programmes, disclosed licensing deals, SaaS export terms, and dataset valuations via MCP."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "AIData.Broker", email = "hello@aidata.broker"}]
+keywords = ["ai-training-data", "data-licensing", "mcp", "dataset-valuation", "ai-labs", "benchmarks"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://aidata.broker"
+Documentation = "https://aidata.broker/mcp-server"
+Repository = "https://github.com/founden-bot/aidatabroker-mcp"
+"Market Data Licence" = "https://aidata.broker/datasets"
+"Acquire Proprietary Data" = "https://aidata.broker/acquire"
+"Free Valuation" = "https://aidata.broker/value"
+
+[project.scripts]
+aidata-broker = "aidata_broker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
