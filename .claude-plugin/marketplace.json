@@ -1,0 +1,35 @@
+{
+  "name": "aidata-broker",
+  "owner": {
+    "name": "AIData.Broker",
+    "email": "hello@aidata.broker"
+  },
+  "metadata": {
+    "description": "Official AIData.Broker plugin marketplace for Claude Code: 30 read-only MCP tools for AI training data prices, buyer terms, disclosed deals, rights checks, and free dataset valuations.",
+    "version": "2026.12.13"
+  },
+  "plugins": [
+    {
+      "name": "aidata-broker",
+      "source": "./plugins/aidata-broker",
+      "description": "Query sourced AI training data market rates, 47 buyer programmes, 143 disclosed licensing deals, 187 lawsuits/rulings, 18 SaaS export terms, and free dataset valuations directly from Claude Code.",
+      "version": "2026.12.13",
+      "author": {
+        "name": "AIData.Broker",
+        "email": "hello@aidata.broker"
+      },
+      "homepage": "https://aidata.broker/mcp-server",
+      "repository": "https://github.com/founden-bot/aidatabroker-mcp",
+      "license": "MIT",
+      "keywords": [
+        "mcp",
+        "ai-training-data",
+        "data-licensing",
+        "dataset-valuation",
+        "ai-labs",
+        "benchmarks",
+        "aidata-broker"
+      ]
+    }
+  ]
+}
