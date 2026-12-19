@@ -1,0 +1,21 @@
+{
+  "name": "aidata-broker",
+  "version": "2026.12.13",
+  "description": "30 read-only MCP tools for AI training data market rates, buyer procurement terms, disclosed licensing deals, data-rights checks, and free company dataset valuations.",
+  "author": {
+    "name": "AIData.Broker",
+    "email": "hello@aidata.broker"
+  },
+  "homepage": "https://aidata.broker/mcp-server",
+  "repository": "https://github.com/founden-bot/aidatabroker-mcp",
+  "privacyPolicyUrl": "https://aidata.broker/legal/privacy",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "ai-training-data",
+    "data-licensing",
+    "dataset-valuation",
+    "ai-labs",
+    "benchmarks"
+  ]
+}
