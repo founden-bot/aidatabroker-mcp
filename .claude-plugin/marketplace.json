@@ -5,15 +5,15 @@
     "email": "hello@aidata.broker"
   },
   "metadata": {
-    "description": "Official AIData.Broker plugin marketplace for Claude Code: 30 read-only MCP tools for AI training data prices, buyer terms, disclosed deals, rights checks, and free dataset valuations.",
-    "version": "2026.12.13"
+    "description": "Official AIData.Broker plugin marketplace for Claude Code: 17 read-only MCP tools for licensable evaluation and training datasets, AB 2013/EU AI Act documentation, anonymized commercial supply, AI training data prices, buyer terms, disclosed deals, rights checks, and free dataset valuations.",
+    "version": "2026.12.18"
   },
   "plugins": [
     {
       "name": "aidata-broker",
       "source": "./plugins/aidata-broker",
-      "description": "Query sourced AI training data market rates, 47 buyer programmes, 143 disclosed licensing deals, 187 lawsuits/rulings, 18 SaaS export terms, and free dataset valuations directly from Claude Code.",
-      "version": "2026.12.13",
+      "description": "Query 785 licensable AI evaluation, training, robotics, agent, reasoning, speech and multilingual datasets, AB 2013/EU AI Act training data sheets, anonymized commercial supply cohorts, sourced AI training data market rates, active buyer programmes, disclosed licensing deals, lawsuits/rulings, SaaS export terms, and free dataset valuations directly from Claude Code.",
+      "version": "2026.12.18",
       "author": {
         "name": "AIData.Broker",
         "email": "hello@aidata.broker"
@@ -28,6 +28,8 @@
         "dataset-valuation",
         "ai-labs",
         "benchmarks",
+        "ab-2013",
+        "eu-ai-act",
         "aidata-broker"
       ]
     }
