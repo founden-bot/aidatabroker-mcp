@@ -1,7 +1,7 @@
 {
   "name": "aidata-broker",
-  "version": "2026.12.13",
-  "description": "30 read-only MCP tools for AI training data market rates, buyer procurement terms, disclosed licensing deals, data-rights checks, and free company dataset valuations.",
+  "version": "2026.12.18",
+  "description": "17 read-only MCP tools for licensable AI datasets, model-output terms, AB 2013/EU AI Act documentation, anonymized supply cohorts, AI training data market rates, buyer terms, disclosed deals, SaaS export checks, and free dataset valuations.",
   "author": {
     "name": "AIData.Broker",
     "email": "hello@aidata.broker"
@@ -16,6 +16,8 @@
     "data-licensing",
     "dataset-valuation",
     "ai-labs",
-    "benchmarks"
+    "benchmarks",
+    "ab-2013",
+    "eu-ai-act"
   ]
 }
