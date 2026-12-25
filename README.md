@@ -3,8 +3,9 @@
 Official remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server, Claude Code plugin, Gemini CLI extension, and SDK cookbooks for **[AIData.Broker](https://aidata.broker)** (`broker.aidata/market`).
 
 AIData.Broker is an institutional broker and market-data authority for commercial AI training data licensing:
+- **For Post-Training, Evaluation & AI-Compliance Teams:** Check commercial licensing rights, code-versus-data licence mismatches, model-output training restrictions (GPT, Claude, Gemini, Llama, DeepSeek, Qwen, Mistral), and published fees across 785 evaluation, training, speech, and multilingual datasets at **[aidata.broker/licensable-datasets](https://aidata.broker/licensable-datasets)**, inspect the keyless catalog at **`GET /licensable-datasets/catalog.json`** or download the free real-column sample at **`GET /licensable-datasets/sample.csv`**, and fill in California AB 2013 & EU AI Act training data documentation at **[aidata.broker/licensable-datasets/documentation](https://aidata.broker/licensable-datasets/documentation)** or via **`search_licensable_datasets`** and **`check_training_datasets`**.
 - **For Vertical & Institutional AI Engineering Teams:** Inspect anonymized, introduction-consented non-clinical commercial supply by vertical, jurisdiction (US, EU, UK & Canada), language, industry, company size, and source system at **[aidata.broker/acquire](https://aidata.broker/acquire)** or via **`browse_pipeline_supply`** and **`GET /acquire/catalog.json`** (no buyer fee, written 9-field datasheet before transfer, anonymous until mutual NDA).
-- **For Market Research & Benchmarking Teams:** License all 18 structured market tables (sourced prices, disclosed deals, active buyer programmes, vendors, lawsuits and rulings) under the **[Market Data Licence](https://aidata.broker/datasets)** ($490/mo or $4,900/yr per organisation).
+- **For Market Research & Benchmarking Teams:** License all 20 structured market tables (licensable datasets, sourced prices, disclosed deals, active buyer programmes, vendors, lawsuits and rulings) under the **[Market Data Licence](https://aidata.broker/datasets)** ($490/mo or $4,900/yr per organisation).
 - **For Commercial Data Holders:** Value your company's records, repositories, media, or RL environments free with no upload at **[aidata.broker/value](https://aidata.broker/value)** and request one-click introductions to every matching AI data buyer at no cost to the holder.
 
 ## Machine Discovery Endpoints
@@ -12,7 +13,9 @@ AIData.Broker is an institutional broker and market-data authority for commercia
 | Surface | Endpoint |
 |---|---|
 | Remote MCP Server (Streamable HTTP) | `https://aidata.broker/mcp` (alias: `https://aidata.broker/api/mcp`) |
-| Official MCP Registry | `broker.aidata/market` (`v2026.12.16`, 15 live tools) |
+| Official MCP Registry | `broker.aidata/market` (`v2026.12.18`, 17 live tools) |
+| Licensable Datasets Catalog JSON (Keyless) | `https://aidata.broker/licensable-datasets/catalog.json` |
+| Licensable Datasets Free Sample CSV | `https://aidata.broker/licensable-datasets/sample.csv` |
 | Anonymized Supply Catalog JSON (Keyless) | `https://aidata.broker/acquire/catalog.json` |
 | Aggregate Price Rates JSON (Keyless) | `https://aidata.broker/rates/summary.json` |
 | 2027 AI Training Data Price Index JSON | `https://aidata.broker/datasets/2027-ai-training-data-price-index/index.json` |
@@ -24,7 +27,7 @@ AIData.Broker is an institutional broker and market-data authority for commercia
 | MLCommons Croissant Metadata | `https://aidata.broker/datasets/croissant.json` |
 | AI Documentation Index | `https://aidata.broker/llms.txt` & `https://aidata.broker/llms-full.txt` |
 
-**Authentication:** Optional. Connect with zero credentials to browse the anonymized supply pipeline (`browse_pipeline_supply`), computed market rates, buyer terms, court rulings, software export rules, valuations, and public sample rows. Pass `Authorization: Bearer <key>` from a [Market Data Licence](https://aidata.broker/datasets) to query every row across all 18 tables.
+**Authentication:** Optional. Connect with zero credentials to query licensable datasets and AB 2013/EU AI Act training data sheets (public selection free), the anonymized supply pipeline (`browse_pipeline_supply`), computed market rates, buyer terms, court rulings, software export rules, valuations, and public sample rows. Pass `Authorization: Bearer <key>` from a [Market Data Licence](https://aidata.broker/datasets) to query every row across all 20 tables.
 
 ---
 
@@ -86,7 +89,11 @@ aidata-broker terms Slack
 
 ---
 
-## Live Tools (15 Read-Only Tools)
+## Live Tools (17 Read-Only Tools)
+
+### Licensable Datasets, Model-Output Terms & AI Compliance
+- `search_licensable_datasets` - Search 785 evaluation, training (robotics, agent trajectories, code, reasoning, maths, instruction), speech, and multilingual datasets across 405 languages by `area`, `purpose` (`test` or `train`), `made` (`people`, `model`, `robot`, `simulation`, `mixed`), `model` (e.g. `Claude`, `GPT-4`, `DeepSeek-R1`, `Llama`), `language`, `use`, `route`, and `query`, with source quotes, code-vs-data licence checks, model-output terms, and published fees (public selection free; every set with Market Data Licence).
+- `check_training_datasets` - Fill in the public source, owner, size, licence, synthetic-origin, and model-output terms fields required for California AB 2013 (Civil Code 3111) and the EU AI Act (Article 53(1)(d)) public training-data summary for any list of dataset names or Hugging Face / GitHub URLs.
 
 ### Buyer Supply Discovery & Matching
 - `browse_pipeline_supply` - Browse strictly anonymized aggregate counts of introduction-consented non-clinical commercial data holders by vertical track (`enterprise-b2b`, `production-code`, `legal-finance`, `european-sovereign`, `cad-engineering`, `rl-evals`, `robotics-embodied`, `geospatial-lidar`, `conversational-speech`), region (`us`, `eu`, `uk-ca`, `other`), language, industry, company size, status (`operating` or `closing`), and source systems (`Slack`, `GitHub`, `QuickBooks`, `CAD`, `ERP`, `Jira`), with datasheet fields and pre-filled `/acquire` links. Never names any holder.
@@ -100,7 +107,7 @@ aidata-broker terms Slack
 - `search_deals` - Disclosed AI data licensing deals with licensor, licensee, modality, term, and value (public selection free; every row with Market Data Licence).
 - `rank_companies` & `compare_companies` - AI data labs, RL environment builders, and human-data companies ranked by revenue, valuation, and funding on record.
 - `search_cases` - Lawsuits, court rulings, and regulatory decisions on AI training data.
-- `list_datasets` - Catalogue of all 18 market tables, row counts, review dates, and Market Data Licence terms.
+- `list_datasets` - Catalogue of all 20 market tables, row counts, review dates, and Market Data Licence terms.
 
 ### Valuation & SaaS Export Rights
 - `value_data` & `estimate_dataset_value` - Indicative dollar valuation against sourced market prices and aggregate market benchmarks, with a pre-filled `/value` link.
@@ -112,7 +119,8 @@ aidata-broker terms Slack
 
 AIData.Broker exposes standardized machine-readable endpoints for MCP clients, A2A agents, DNS-first resolvers, and LLM crawlers:
 
-- **MCP Streamable HTTP:** `https://aidata.broker/mcp` (Official MCP Registry `broker.aidata/market` v2026.12.16)
+- **MCP Streamable HTTP:** `https://aidata.broker/mcp` (Official MCP Registry `broker.aidata/market` v2026.12.18)
+- **Licensable Datasets Catalog JSON & Free CSV Sample:** `https://aidata.broker/licensable-datasets/catalog.json` | `https://aidata.broker/licensable-datasets/sample.csv`
 - **Anonymized Supply Catalog JSON:** `https://aidata.broker/acquire/catalog.json`
 - **A2A Agent Card (v0.3):** `https://aidata.broker/.well-known/agent-card.json` ([A2A Directory](https://a2a.directory/agents/aidata-broker) | [A2A Registry](https://www.a2a-registry.org/agent/broker.aidata.aidatabroker))
 - **AgentRoot DNS Manifest:** `https://aidata.broker/.well-known/agentroot.json` (`_agentroot.aidata.broker` TXT)
