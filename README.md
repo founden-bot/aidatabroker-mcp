@@ -1,5 +1,7 @@
 # AIData.Broker MCP Server, Claude Code Plugin & Agent Discovery Hub
 
+[![AIData.Broker MCP connector](https://glama.ai/mcp/connectors/broker.aidata/market/badges/score.svg)](https://glama.ai/mcp/connectors/broker.aidata/market)
+
 Official remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server, Claude Code plugin, Gemini CLI extension, and SDK cookbooks for **[AIData.Broker](https://aidata.broker)** (`broker.aidata/market`).
 
 AIData.Broker is an institutional broker and market-data authority for commercial AI training data licensing:
@@ -60,7 +62,12 @@ Go to **Settings -> Connectors -> Add custom connector**, name it `AIData.Broker
 gemini extensions install https://github.com/founden-bot/aidatabroker-mcp
 ```
 
-### 4. Cursor, Windsurf, Cline & VS Code (`.mcp.json`)
+### 4. OpenAI Codex CLI
+```bash
+codex mcp add aidatabroker --url https://aidata.broker/mcp
+```
+
+### 5. Cursor, Windsurf, Cline & VS Code (`.mcp.json`)
 ```json
 {
   "mcpServers": {
@@ -191,3 +198,27 @@ Run standalone Python standard-library checkers offline on proprietary archives 
 - **Multilingual Speech, Dubbing & Broadcast Archives:** `curl -s https://aidata.broker/check/speech-archive.py -o speech-archive.py` · [Interactive checker](https://aidata.broker/tools/speech-archive-check)
 - **Private Codebases:** `curl -s https://aidata.broker/check/codebase.py -o codebase.py` · [Interactive checker](https://aidata.broker/tools/codebase-check)
 - **RL Task Sets & Evaluations:** `curl -s https://aidata.broker/check/task-set.py -o task-set.py` · [Interactive checker](https://aidata.broker/tools/task-set-check)
+---
+
+## Q1 2027 Non-Robotics Local Audit Tools (Zero Dependencies, Offline)
+
+Run locally on your own machine (Python 3.9+ stdlib only, zero network calls, zero files uploaded) to verify licensing clearance, model-output restrictions, and buyer readiness before sharing samples or requesting introductions:
+
+| Modality | Local Script | Browser Tool | What It Checks |
+|---|---|---|---|
+| **AI Agent Trajectories & Tool-Use Logs** | [`tools/agent-sessions.py`](tools/agent-sessions.py) | [aidata.broker/tools/agent-session-check](https://aidata.broker/tools/agent-session-check) | Parses Claude Code, Codex, Harbor (ATIF), SWE-agent, LangSmith, Langfuse, OpenTelemetry GenAI spans, OpenHands, OSWorld & JSONL logs; flags restricted upstream model-output terms, missing tool outputs, secrets, and email addresses |
+| **Multilingual, Dubbing & Broadcast Speech** | [`tools/speech-archive.py`](tools/speech-archive.py) | [aidata.broker/tools/speech-archive-check](https://aidata.broker/tools/speech-archive-check) | Inspects WAV/FLAC acoustic headers (sample rate, bit depth, channels, duration), paired time-aligned transcripts (SRT, VTT, TextGrid, JSON), speaker consent, and rights clearance |
+| **RL Task Sets & Evaluation Benchmarks** | [`tools/task-set.py`](tools/task-set.py) | [aidata.broker/tools/task-set-check](https://aidata.broker/tools/task-set-check) | Audits deduplication, automated grader presence, answer leakage, and containerization readiness |
+| **Hugging Face Commercial Licence & AB 2013** | [`tools/ab2013-audit.py`](tools/ab2013-audit.py) | [aidata.broker/licensable-datasets/check](https://aidata.broker/licensable-datasets/check) | Checks public HF dataset cards for licence tag-vs-text contradictions, code-only traps, and upstream model-output terms |
+| **Robotics & Multimodal Archives** | [`tools/robotics-archive.py`](tools/robotics-archive.py) | [aidata.broker/tools/robotics-archive-check](https://aidata.broker/tools/robotics-archive-check) | Inspects LeRobot, RLDS, ROS 2 / MCAP, HDF5, and egocentric video manifests |
+
+### Run the Q1 Non-Robotics MCP + Audit Example
+```bash
+# Query live HF commercial licence check, agent-trajectory datasets, speech rates & Q1 supply pipeline via MCP:
+python3 examples/non-robotics-q1-audit.py openai/gsm8k
+
+# Audit local agent session traces offline:
+python3 tools/agent-sessions.py /path/to/agent-logs --list
+```
+
+Browse the live MCP tools and test them online with MCP Inspector via the [Glama MCP connector listing](https://glama.ai/mcp/connectors/broker.aidata/market) or connect directly via the Official MCP Registry (`broker.aidata/market`, `https://aidata.broker/mcp`).
