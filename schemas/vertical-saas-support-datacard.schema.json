@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aidata.broker/schemas/vertical-saas-support-datacard.schema.json",
+  "title": "AIData.Broker Anonymized Vertical SaaS & Support Archive Data Card",
+  "description": "Zero-PII pre-NDA data-card and sample-schema specification for commercial Zendesk, Intercom, Freshdesk, Help Scout, Jira, and CRM operational archives prepared for AI training data licensing.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "modality",
+    "industry_vertical",
+    "jurisdiction",
+    "languages",
+    "time_span",
+    "source_systems",
+    "volume",
+    "deidentification",
+    "rights_and_exclusions",
+    "sample_record_schema"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "2027-Q1" },
+    "modality": { "type": "string", "const": "vertical_saas_support_archive" },
+    "industry_vertical": { "type": "string", "description": "e.g., Construction ERP, Logistics TMS, B2B Billing SaaS, Legal Ops, FinOps" },
+    "jurisdiction": { "type": "string", "description": "ISO 3166-1 alpha-2 country of the owning legal entity (e.g., US, GB, CA, DE, NL)" },
+    "languages": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "time_span": {
+      "type": "object",
+      "required": ["start_year", "end_year", "continuous_history"],
+      "properties": {
+        "start_year": { "type": "integer", "minimum": 2000, "maximum": 2027 },
+        "end_year": { "type": "integer", "minimum": 2000, "maximum": 2027 },
+        "continuous_history": { "type": "boolean" }
+      }
+    },
+    "source_systems": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["zendesk", "intercom", "freshdesk", "helpscout", "front", "jira", "linear", "slack_triage", "confluence", "notion", "hubspot", "salesforce", "custom_sql"]
+      },
+      "minItems": 1
+    },
+    "volume": {
+      "type": "object",
+      "required": ["resolved_tickets_total", "human_multi_turn_tickets", "estimated_automated_noise_pct", "linked_engineering_issues", "uncompressed_gb"],
+      "properties": {
+        "resolved_tickets_total": { "type": "integer", "minimum": 1 },
+        "human_multi_turn_tickets": { "type": "integer", "minimum": 0 },
+        "estimated_automated_noise_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "linked_engineering_issues": { "type": "integer", "minimum": 0 },
+        "internal_kb_runbooks": { "type": "integer", "minimum": 0 },
+        "uncompressed_gb": { "type": "number", "minimum": 0 }
+      }
+    },
+    "deidentification": {
+      "type": "object",
+      "required": ["method", "consistent_speaker_standins", "credentials_and_pci_scrubbed", "patient_phi_absent"],
+      "properties": {
+        "method": { "type": "string", "description": "e.g., browser-local aidata.broker/tools/de-identify or internal deterministic scrubber" },
+        "consistent_speaker_standins": { "type": "boolean" },
+        "credentials_and_pci_scrubbed": { "type": "boolean", "const": true },
+        "patient_phi_absent": { "type": "boolean", "const": true }
+      }
+    },
+    "rights_and_exclusions": {
+      "type": "object",
+      "required": ["first_party_authority", "restricted_dpa_accounts_excluded", "ai_generated_share_pct", "preferred_licensing_mode"],
+      "properties": {
+        "first_party_authority": { "type": "boolean", "const": true },
+        "restricted_dpa_accounts_excluded": { "type": "boolean", "const": true },
+        "ai_generated_share_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "preferred_licensing_mode": { "type": "string", "enum": ["non_exclusive", "exclusive", "either"] },
+        "prior_ai_licensing_disclosed": { "type": "boolean" }
+      }
+    },
+    "sample_record_schema": {
+      "type": "object",
+      "description": "Anonymized JSONL record fields buyers expect in a 20-50 ticket post-NDA evaluation sample",
+      "properties": {
+        "ticket_id": { "type": "string", "example": "TKT-004821" },
+        "created_at_bucket": { "type": "string", "example": "2024-Q3" },
+        "category_tags": { "type": "array", "items": { "type": "string" } },
+        "turns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["speaker_role", "speaker_pseudonym", "body_redacted"],
+            "properties": {
+              "speaker_role": { "type": "string", "enum": ["customer", "support_agent", "tier2_engineer", "internal_note"] },
+              "speaker_pseudonym": { "type": "string", "example": "Agent-14" },
+              "body_redacted": { "type": "string" }
+            }
+          }
+        },
+        "resolution_code": { "type": "string", "example": "solved_config_patch" },
+        "csat_bucket": { "type": "string", "enum": ["positive", "neutral", "negative", "unrated"] },
+        "linked_issue_ref": { "type": "string", "example": "ENG-912" }
+      }
+    }
+  }
+}
