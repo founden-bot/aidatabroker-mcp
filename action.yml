@@ -1,0 +1,43 @@
+name: "AB 2013 & EU AI Act Training Data Audit"
+description: "Audit AI training and evaluation dataset manifests for commercial licence rights, upstream GPT/Claude/Gemini/Llama output restrictions, California AB 2013, and EU AI Act Art. 53(1)(d)."
+author: "AIData.Broker"
+inputs:
+  manifest:
+    description: "Path to a newline-delimited list of dataset names or Hugging Face IDs"
+    required: true
+  format:
+    description: "Output format: markdown, json, or csv"
+    required: false
+    default: "markdown"
+  out:
+    description: "Optional file path to save the audit report"
+    required: false
+    default: "training-data-audit.md"
+  fail-on:
+    description: "Comma-separated CI failure gates: barred,unstated,no-training,model-restricted"
+    required: false
+    default: ""
+  api-key:
+    description: "Optional AIData.Broker Market Data Licence API key to check all 785+ vetted datasets (keyless mode checks the 134-dataset public selection)"
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - name: Run AI training data compliance audit
+      shell: bash
+      env:
+        AIDATA_BROKER_API_KEY: ${{ inputs.api-key }}
+      run: |
+        set -euo pipefail
+        ARGS=(--input "${{ inputs.manifest }}" --format "${{ inputs.format }}")
+        if [ -n "${{ inputs.out }}" ]; then
+          ARGS+=(--out "${{ inputs.out }}")
+        fi
+        if [ -n "${{ inputs.fail-on }}" ]; then
+          ARGS+=(--fail-on "${{ inputs.fail-on }}")
+        fi
+        python3 "${{ github.action_path }}/tools/ab2013-audit.py" "${ARGS[@]}"
+        if [ "${{ inputs.format }}" = "markdown" ] && [ -n "${{ inputs.out }}" ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          cat "${{ inputs.out }}" >> "$GITHUB_STEP_SUMMARY"
+        fi
