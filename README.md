@@ -13,7 +13,9 @@ AIData.Broker is an institutional broker and market-data authority for commercia
 | Surface | Endpoint |
 |---|---|
 | Remote MCP Server (Streamable HTTP) | `https://aidata.broker/mcp` (alias: `https://aidata.broker/api/mcp`) |
-| Official MCP Registry | `broker.aidata/market` (`v2026.12.19`, 17 live tools) |
+| Official MCP Registry | `broker.aidata/market` (`v2026.12.21`, 18 live tools) |
+| Live Hugging Face Dataset Licence Check (Keyless) | `GET https://aidata.broker/api/datasets/licence?set=<owner/name>` |
+| Plain-Text AI Dataset Valuation Estimate (Keyless) | `GET https://aidata.broker/value/estimate?kind=<kind>` |
 | Licensable Datasets Catalog JSON (Keyless) | `https://aidata.broker/licensable-datasets/catalog.json` |
 | Licensable Datasets Free Sample CSV | `https://aidata.broker/licensable-datasets/sample.csv` |
 | AB 2013 & EU AI Act Compliance API (Bearer) | `POST https://aidata.broker/api/datasets/compliance-check` |
@@ -73,6 +75,7 @@ gemini extensions install https://github.com/founden-bot/aidatabroker-mcp
 Go to **Settings -> Apps & Connectors -> Advanced settings (Developer mode)**, create a connector pointing to `https://aidata.broker/mcp` with no authentication, and enable it in chat.
 
 ### 6. Programmatic SDK Cookbooks (`examples/`)
+- **Robotics & Multimodal Dataset Licensing & Pricing Audit (Keyless Python):** [`examples/robotics-licensing-audit.py`](examples/robotics-licensing-audit.py)
 - **Browse Anonymized Supply Pipeline (Catalog JSON + MCP):** [`examples/browse-pipeline-supply.py`](examples/browse-pipeline-supply.py)
 - **Anthropic Claude Python SDK (native MCP):** [`examples/anthropic-claude-mcp.py`](examples/anthropic-claude-mcp.py)
 - **OpenAI Responses API / Agents SDK:** [`examples/openai-agents-mcp.py`](examples/openai-agents-mcp.py)
@@ -91,9 +94,10 @@ aidata-broker terms Slack
 
 ---
 
-## Live Tools (17 Read-Only Tools)
+## Live Tools (18 Read-Only Tools)
 
 ### Licensable Datasets, Model-Output Terms & AI Compliance
+- `check_dataset_licence` - Check any public Hugging Face dataset by name or URL (e.g. `openai/gsm8k`, `lerobot/pusht`) for commercial AI-training rights, tag-vs-README contradictions, code-only licences, upstream AI model-output limits and commercial alternatives.
 - `search_licensable_datasets` - Search 785 evaluation, training (robotics, agent trajectories, code, reasoning, maths, instruction), speech, and multilingual datasets across 405 languages by `area`, `purpose` (`test` or `train`), `made` (`people`, `model`, `robot`, `simulation`, `mixed`), `model` (e.g. `Claude`, `GPT-4`, `DeepSeek-R1`, `Llama`), `language`, `use`, `route`, and `query`, with source quotes, code-vs-data licence checks, model-output terms, and published fees (public selection free; every set with Market Data Licence).
 - `check_training_datasets` - Fill in the public source, owner, size, licence, synthetic-origin, and model-output terms fields required for California AB 2013 (Civil Code 3111) and the EU AI Act (Article 53(1)(d)) public training-data summary for any list of dataset names or Hugging Face / GitHub URLs, with an aggregated `readiness_scorecard` (and full-catalog upstream model-maker alerts with a Market Data Licence key).
 
@@ -121,7 +125,7 @@ aidata-broker terms Slack
 
 AIData.Broker exposes standardized machine-readable endpoints for MCP clients, A2A agents, DNS-first resolvers, and LLM crawlers:
 
-- **MCP Streamable HTTP:** `https://aidata.broker/mcp` (Official MCP Registry `broker.aidata/market` v2026.12.20, 18 tools including `check_dataset_licence`)
+- **MCP Streamable HTTP:** `https://aidata.broker/mcp` (Official MCP Registry `broker.aidata/market` v2026.12.21, 18 tools including `check_dataset_licence`)
 - **Licensable Datasets Catalog JSON & Free CSV Sample:** `https://aidata.broker/licensable-datasets/catalog.json` | `https://aidata.broker/licensable-datasets/sample.csv`
 - **Anonymized Supply Catalog JSON:** `https://aidata.broker/acquire/catalog.json`
 - **A2A Agent Card (v0.3):** `https://aidata.broker/.well-known/agent-card.json` ([A2A Directory](https://a2a.directory/agents/aidata-broker) | [A2A Registry](https://www.a2a-registry.org/agent/broker.aidata.aidatabroker))
@@ -161,7 +165,7 @@ python3 tools/ab2013-audit.py --input examples/sample-manifest.txt --fail-on bar
 Or drop the composite GitHub Action directly into `.github/workflows/training-data-audit.yml`:
 
 ```yaml
-- uses: founden-bot/aidatabroker-mcp@v2026.12.20
+- uses: founden-bot/aidatabroker-mcp@v2026.12.21
   with:
     manifest: datasets.txt
     format: markdown
@@ -175,3 +179,15 @@ Or drop the composite GitHub Action directly into `.github/workflows/training-da
 - **Full-catalog mode:** set `AIDATA_BROKER_API_KEY` (Market Data Licence, $490/month or $4,900/year at [aidata.broker/datasets#licence](https://aidata.broker/datasets#licence) or [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-2lgrrjyxpgpbw)).
 - **Interactive browser compliance sheet:** [aidata.broker/licensable-datasets/documentation](https://aidata.broker/licensable-datasets/documentation)
 - **Proprietary commercial dataset sourcing (free buyer request):** [aidata.broker/acquire](https://aidata.broker/acquire#request)
+
+## Local Zero-Network Archive Checkers (`tools/` & `/check/*.py`)
+
+Run standalone Python standard-library checkers offline on proprietary archives (zero network calls, zero disk writes) to verify buyer readiness and generate a pre-filled valuation link:
+
+- **Robotics, Teleoperation & Egocentric Video (`LeRobot`, `RLDS`, `ROS 2 / MCAP`, `HDF5`):** [`tools/robotics-archive.py`](tools/robotics-archive.py) · [Interactive browser checker](https://aidata.broker/tools/robotics-archive-check) · [Commercial robot datasets](https://aidata.broker/licensable-datasets/robotics)
+  ```bash
+  python3 tools/robotics-archive.py /path/to/lerobot-or-mcap-folder --json
+  ```
+- **Multilingual Speech, Dubbing & Broadcast Archives:** `curl -s https://aidata.broker/check/speech-archive.py -o speech-archive.py` · [Interactive checker](https://aidata.broker/tools/speech-archive-check)
+- **Private Codebases:** `curl -s https://aidata.broker/check/codebase.py -o codebase.py` · [Interactive checker](https://aidata.broker/tools/codebase-check)
+- **RL Task Sets & Evaluations:** `curl -s https://aidata.broker/check/task-set.py -o task-set.py` · [Interactive checker](https://aidata.broker/tools/task-set-check)
