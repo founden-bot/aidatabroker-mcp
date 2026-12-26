@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aidata-broker"
-version = "2026.12.13"
+version = "2026.12.21"
 description = "Official Python client and CLI for AIData.Broker: query AI training data market rates, buyer programmes, disclosed licensing deals, SaaS export terms, and dataset valuations via MCP."
 readme = "README.md"
 license = {text = "MIT"}
