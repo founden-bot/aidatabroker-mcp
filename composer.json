@@ -1,0 +1,27 @@
+{
+  "name": "aidatabroker/dataset-licensing-schemas",
+  "description": "Zero-PII JSON Schema data-card specifications, offline readiness guides, and verified Dec 2026 AI training data buyer-demand docs (Turing, micro1, Handshake AI) from AIData.Broker.",
+  "type": "library",
+  "license": "MIT",
+  "homepage": "https://aidata.broker/records",
+  "keywords": [
+    "ai-training-data",
+    "dataset-licensing",
+    "json-schema",
+    "data-card",
+    "mcp",
+    "saas"
+  ],
+  "authors": [
+    {
+      "name": "AIData.Broker",
+      "email": "hello@aidata.broker",
+      "homepage": "https://aidata.broker"
+    }
+  ],
+  "support": {
+    "docs": "https://aidata.broker/guides/company-data-buyer-programs-compared",
+    "source": "https://github.com/founden-bot/aidatabroker-mcp",
+    "issues": "https://github.com/founden-bot/aidatabroker-mcp/issues"
+  }
+}
