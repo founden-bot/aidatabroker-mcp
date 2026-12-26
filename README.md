@@ -121,7 +121,7 @@ aidata-broker terms Slack
 
 AIData.Broker exposes standardized machine-readable endpoints for MCP clients, A2A agents, DNS-first resolvers, and LLM crawlers:
 
-- **MCP Streamable HTTP:** `https://aidata.broker/mcp` (Official MCP Registry `broker.aidata/market` v2026.12.19)
+- **MCP Streamable HTTP:** `https://aidata.broker/mcp` (Official MCP Registry `broker.aidata/market` v2026.12.20, 18 tools including `check_dataset_licence`)
 - **Licensable Datasets Catalog JSON & Free CSV Sample:** `https://aidata.broker/licensable-datasets/catalog.json` | `https://aidata.broker/licensable-datasets/sample.csv`
 - **Anonymized Supply Catalog JSON:** `https://aidata.broker/acquire/catalog.json`
 - **A2A Agent Card (v0.3):** `https://aidata.broker/.well-known/agent-card.json` ([A2A Directory](https://a2a.directory/agents/aidata-broker) | [A2A Registry](https://www.a2a-registry.org/agent/broker.aidata.aidatabroker))
@@ -129,6 +129,9 @@ AIData.Broker exposes standardized machine-readable endpoints for MCP clients, A
 - **AID DNS Discovery:** `_agent.aidata.broker` TXT (`v=aid1;u=https://aidata.broker/mcp;p=mcp`)
 - **OpenAPI 3.1 & RFC 9727 Catalog:** `https://aidata.broker/datasets/openapi.json` | `https://aidata.broker/.well-known/api-catalog`
 - **LLM Documentation Indexes:** `https://aidata.broker/llms.txt` | `https://aidata.broker/llms-full.txt`
+- **Kaggle 2027 Public Benchmark Dataset:** [2027 AI Training Data Licensing & Pricing Benchmarks](https://www.kaggle.com/datasets/aidatabroker/ai-training-data-licensing-and-pricing-benchmarks) (public CSVs: price index, company-records size bands, 134-dataset licence sample)
+- **Hugging Face Licence & AB 2013 Checker Guide (DEV.to):** [Checking Hugging Face dataset licences for commercial AI training and California AB 2013 compliance](https://dev.to/aidata_broker/checking-hugging-face-dataset-licences-for-commercial-ai-training-and-california-ab-2013-compliance-18h0)
+- **Free Interactive HF Licence Checker & Keyless JSON API:** [aidata.broker/licensable-datasets/check](https://aidata.broker/licensable-datasets/check) (`GET https://aidata.broker/api/datasets/licence?set=<owner/name>`)
 
 ---
 
