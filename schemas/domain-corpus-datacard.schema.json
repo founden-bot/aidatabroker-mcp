@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aidata.broker/schemas/domain-corpus-datacard.schema.json",
+  "title": "AIData.Broker Anonymized Domain-Specific Corpus Data Card",
+  "description": "Zero-PII pre-NDA data-card specification for proprietary domain corpora: private source code, CAD/BIM/PCB bundles, non-patient scientific R&D, finance/operations archives, and licensed multilingual speech.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "modality",
+    "corpus_type",
+    "jurisdiction",
+    "languages",
+    "volume",
+    "provenance_and_rights"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "2027-Q1" },
+    "modality": { "type": "string", "const": "domain_specific_corpus" },
+    "corpus_type": {
+      "type": "string",
+      "enum": ["private_source_code", "cad_bim_pcb_bundle", "non_patient_scientific_rd", "finance_and_operations_docs", "multilingual_speech", "agent_trajectories_and_tasks"]
+    },
+    "jurisdiction": { "type": "string" },
+    "languages": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "volume": {
+      "type": "object",
+      "required": ["primary_unit", "primary_count", "uncompressed_gb"],
+      "properties": {
+        "primary_unit": { "type": "string", "enum": ["files", "pages", "lines_of_code", "projects", "audio_hours", "trajectories", "records"] },
+        "primary_count": { "type": "number", "minimum": 1 },
+        "uncompressed_gb": { "type": "number", "minimum": 0 },
+        "years_covered": { "type": "string", "example": "2019-2026" }
+      }
+    },
+    "provenance_and_rights": {
+      "type": "object",
+      "required": ["human_authored_pct", "third_party_or_client_ip_excluded", "export_control_cleared", "patient_phi_absent"],
+      "properties": {
+        "human_authored_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "third_party_or_client_ip_excluded": { "type": "boolean", "const": true },
+        "export_control_cleared": { "type": "boolean", "const": true },
+        "patient_phi_absent": { "type": "boolean", "const": true },
+        "preferred_licensing_mode": { "type": "string", "enum": ["non_exclusive", "exclusive", "either"] }
+      }
+    }
+  }
+}
