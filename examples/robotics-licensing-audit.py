@@ -4,7 +4,8 @@
 Uses only the Python standard library and keyless AIData.Broker endpoints to:
   1. Check commercial-use rights on any public Hugging Face robotics dataset (e.g. lerobot/pusht)
   2. List commercial-clear robot training datasets from /licensable-datasets/catalog.json
-  3. Pull sourced physical-world market pricing medians from /rates/summary.json
+  3. Pull sourced physical-world market pricing benchmarks from /rates/summary.json
+     (falling back to /datasets/2027-ai-training-data-price-index/index.json)
   4. Inspect anonymized commercial robotics/embodied supply from /acquire/catalog.json
 
 For full 785-dataset coverage and AB 2013 / EU AI Act batch checks, set AIDATA_BROKER_API_KEY
@@ -13,6 +14,7 @@ from a Market Data Licence (https://aidata.broker/datasets#licence).
 
 import json
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -39,21 +41,35 @@ def main():
 
     print("\n2) Public robot training datasets allowing commercial use:")
     cat = get_json("/licensable-datasets/catalog.json")
-    robot_sets = [d for d in cat.get("datasets", []) if d.get("area") == "robotics" and d.get("use") in ("yes", "conditions")]
+    robot_sets = [
+        d for d in cat.get("datasets", [])
+        if "robot" in (d.get("subject", "") + " " + d.get("name", "")).lower()
+        and d.get("commercial_use_code") in ("yes", "conditions")
+    ]
     for d in robot_sets[:8]:
-        print(f"   - {d.get('name')} ({d.get('licence')}, use={d.get('use')}, made={d.get('made')})")
+        print(f"   - {d.get('name')} ({d.get('licence')}, use={d.get('commercial_use_code')}, made={d.get('made_by')})")
 
-    print("\n3) Sourced physical-world pricing medians (/rates/summary.json):")
-    rates = get_json("/rates/summary.json")
-    for r in rates.get("rates", []):
-        if r.get("dataType") == "physical-world":
-            print(f"   - {r.get('side')} ({r.get('unit')}): median=${r.get('median')} (n={r.get('n')})")
+    print("\n3) Sourced physical-world pricing benchmarks:")
+    try:
+        rates = get_json("/rates/summary.json")
+        for b in rates.get("benchmarks", []):
+            if b.get("id") == "physical-world":
+                print(f"   - Headline: {b.get('headlineRange')} ({b.get('observations')} sourced observations)")
+                for s in b.get("ratesBySide", []):
+                    print(f"     * {s.get('sideLabel')} ({s.get('unit')}): median=${s.get('medianUsd')} (n={s.get('observations')})")
+    except urllib.error.HTTPError:
+        idx = get_json("/datasets/2027-ai-training-data-price-index/index.json")
+        for m in idx.get("modalities", []):
+            if "physical" in str(m).lower() or "robot" in str(m).lower():
+                print(f"   - {m.get('name') or m.get('kind')}: {m}")
 
     print("\n4) Anonymized robotics & embodied supply pipeline (/acquire/catalog.json):")
     acq = get_json("/acquire/catalog.json")
-    for v in acq.get("verticals", []):
-        if "robot" in (v.get("id", "") + " " + v.get("name", "")).lower():
-            print(f"   - {v.get('name')}: {v.get('holders')} holders | request: {BASE}/acquire#request")
+    for v in acq.get("vertical_tracks", []):
+        if "robot" in (v.get("id", "") + " " + v.get("label", "")).lower():
+            cov = v.get("coverage", {})
+            print(f"   - {v.get('label')}: {cov.get('holders_count')} {cov.get('description')} | {v.get('public_price_benchmark')} {v.get('price_unit')}")
+            print(f"     Request URL: {v.get('request_url')}")
 
     print(f"\nLocal archive checker: {BASE}/tools/robotics-archive-check")
     print(f"Full 785-dataset Market Data Licence: {BASE}/datasets#licence")
