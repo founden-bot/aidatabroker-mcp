@@ -211,6 +211,8 @@ Run locally on your own machine (Python 3.9+ stdlib only, zero network calls, ze
 | **RL Task Sets & Evaluation Benchmarks** | [`tools/task-set.py`](tools/task-set.py) | [aidata.broker/tools/task-set-check](https://aidata.broker/tools/task-set-check) | Audits deduplication, automated grader presence, answer leakage, and containerization readiness |
 | **Hugging Face Commercial Licence & AB 2013** | [`tools/ab2013-audit.py`](tools/ab2013-audit.py) | [aidata.broker/licensable-datasets/check](https://aidata.broker/licensable-datasets/check) | Checks public HF dataset cards for licence tag-vs-text contradictions, code-only traps, and upstream model-output terms |
 | **Robotics & Multimodal Archives** | [`tools/robotics-archive.py`](tools/robotics-archive.py) | [aidata.broker/tools/robotics-archive-check](https://aidata.broker/tools/robotics-archive-check) | Inspects LeRobot, RLDS, ROS 2 / MCAP, HDF5, and egocentric video manifests |
+| **CAD, BIM, PCB & Engineering Archives** | [`tools/cad-archive.py`](tools/cad-archive.py) | [aidata.broker/tools/cad-archive-check](https://aidata.broker/tools/cad-archive-check) | Inspects SolidWorks, Inventor, Fusion, Revit, KiCad, STEP, IFC, CAM & BOM folders; flags ITAR/EAR export-control terms, customer-NDA prints, flat meshes vs parametric models, and title-block emails |
+| **Scientific, Chemistry & R&D Lab Archives (Non-Patient)** | [`tools/rd-archive.py`](tools/rd-archive.py) | [aidata.broker/tools/rd-archive-check](https://aidata.broker/tools/rd-archive-check) | Inspects Benchling/ELN tables, `.sdf`/`.cif`/`.jdx`/`.mzml`/`.ipynb` files; quarantines clinical/patient PHI, flags sponsor/export restrictions, and verifies failed/null run outcome labels |
 
 ### Run the Q1 Non-Robotics MCP + Audit Example
 ```bash
