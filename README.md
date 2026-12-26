@@ -132,6 +132,16 @@ AIData.Broker exposes standardized machine-readable endpoints for MCP clients, A
 
 ---
 
+## Enterprise Procurement (Stripe, Invoice/PO, or AWS Marketplace)
+
+Unlock full row-level access across all 20 tables (7,300+ primary-sourced records), 785+ licensable AI datasets, interactive workbenches, Bearer CI/CD APIs (`POST /api/datasets/compliance-check`, `GET /api/datasets/watchlist`), and unlimited MCP queries with one organisation **Market Data Licence** ($490/month or $4,900/year):
+
+- **Corporate card (1-click instant access) or Invoice/PO + W-9:** [aidata.broker/datasets#licence](https://aidata.broker/datasets#licence)
+- **AWS Marketplace (AI Dataset Licences & EU AI Act / AB 2013 Compliance Index):** [Subscribe on your AWS bill](https://aws.amazon.com/marketplace/pp/prodview-2lgrrjyxpgpbw)
+- **AWS Marketplace (Market Data Licence, all 20 tables):** [Subscribe on your AWS bill](https://aws.amazon.com/marketplace/pp/prodview-6ax2seacf4qvw)
+
+---
+
 ## Data Licensing & Attribution
 
 When citing figures returned by this server, attribute **AIData.Broker**, the canonical page link, and the primary source publication. The underlying market tables are proprietary commercial research sold under the [AIData.Broker Market Data Licence](https://aidata.broker/legal/terms#market-data); this repository's client code, manifests, and examples are MIT-licensed.
