@@ -1,0 +1,5 @@
+# Example post-training and evaluation manifest for Q1 2027 compliance review
+aisa-group/PostTrainBench-Trajectories
+openai/gsm8k
+SWE-bench
+Our own customer support tickets
