@@ -37,6 +37,13 @@ AIData.Broker is an institutional broker and market-data authority for commercia
 
 ---
 
+### Vertical SaaS & Customer Support Archive Checker (Python & RubyGems CLI)
+
+- **Browser / Python CLI (zero upload):** [aidata.broker/tools/support-archive-check](https://aidata.broker/tools/support-archive-check) · [`tools/support-archive.py`](tools/support-archive.py)
+- **RubyGems CLI (Vertical SaaS / Rails teams):** `gem install aidatabroker` ([rubygems.org/gems/aidatabroker](https://rubygems.org/gems/aidatabroker))
+  - `aidatabroker support <folder>` — Audits Zendesk, Intercom, Freshdesk, Help Scout, Jira Service Management, HubSpot and Salesforce exports locally for patient PHI, API tokens/PCI digits, legal-hold/DPA queues, raw customer PII, bot noise, outcome metadata, engineering escalations and runbooks.
+  - `aidatabroker cad <folder>` — Audits CAD, BIM, PCB, STEP, IFC and BOM folders locally for ITAR/EAR export controls, customer-NDA markers and title-block emails.
+
 ## Quick Start by Client
 
 ### 1. Claude Code (Plugin Marketplace or CLI)
