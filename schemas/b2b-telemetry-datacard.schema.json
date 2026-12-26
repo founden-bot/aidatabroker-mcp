@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aidata.broker/schemas/b2b-telemetry-datacard.schema.json",
+  "title": "AIData.Broker Anonymized Specialized B2B Telemetry Data Card",
+  "description": "Zero-PII pre-NDA data-card and sample-schema specification for commercial B2B workflow telemetry, SaaS action traces, industrial sensor streams, and tabular operational datasets.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "modality",
+    "domain",
+    "jurisdiction",
+    "time_span",
+    "telemetry_structure",
+    "volume",
+    "privacy_and_rights"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "2027-Q1" },
+    "modality": { "type": "string", "const": "specialized_b2b_telemetry" },
+    "domain": { "type": "string", "description": "e.g., B2B SaaS workflow transitions, fleet telematics, CNC/industrial sensors, supply-chain EDI, ERP exception logs" },
+    "jurisdiction": { "type": "string" },
+    "time_span": {
+      "type": "object",
+      "required": ["start_date", "end_date"],
+      "properties": {
+        "start_date": { "type": "string", "format": "date" },
+        "end_date": { "type": "string", "format": "date" }
+      }
+    },
+    "telemetry_structure": {
+      "type": "object",
+      "required": ["format", "has_ground_truth_outcome", "column_count", "event_types"],
+      "properties": {
+        "format": { "type": "string", "enum": ["parquet", "jsonl", "csv", "avro", "mcap"] },
+        "has_ground_truth_outcome": { "type": "boolean" },
+        "column_count": { "type": "integer", "minimum": 4 },
+        "event_types": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "tenant_and_session_ids_hashed": { "type": "boolean", "const": true }
+      }
+    },
+    "volume": {
+      "type": "object",
+      "required": ["total_rows_or_events", "distinct_workflows_or_entities", "uncompressed_gb"],
+      "properties": {
+        "total_rows_or_events": { "type": "integer", "minimum": 1000 },
+        "distinct_workflows_or_entities": { "type": "integer", "minimum": 1 },
+        "uncompressed_gb": { "type": "number", "minimum": 0 }
+      }
+    },
+    "privacy_and_rights": {
+      "type": "object",
+      "required": ["synthetic_share_pct", "pii_and_ip_addresses_stripped", "secrets_scrubbed", "non_public_first_party", "patient_phi_absent"],
+      "properties": {
+        "synthetic_share_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "pii_and_ip_addresses_stripped": { "type": "boolean", "const": true },
+        "secrets_scrubbed": { "type": "boolean", "const": true },
+        "non_public_first_party": { "type": "boolean", "const": true },
+        "patient_phi_absent": { "type": "boolean", "const": true },
+        "preferred_licensing_mode": { "type": "string", "enum": ["non_exclusive", "exclusive", "either"] }
+      }
+    }
+  }
+}
