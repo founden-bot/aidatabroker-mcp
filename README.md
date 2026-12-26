@@ -145,3 +145,29 @@ Unlock full row-level access across all 20 tables (7,300+ primary-sourced record
 ## Data Licensing & Attribution
 
 When citing figures returned by this server, attribute **AIData.Broker**, the canonical page link, and the primary source publication. The underlying market tables are proprietary commercial research sold under the [AIData.Broker Market Data Licence](https://aidata.broker/legal/terms#market-data); this repository's client code, manifests, and examples are MIT-licensed.
+
+## CI/CD Compliance CLI & GitHub Action (AB 2013 & EU AI Act)
+
+Audit any `datasets.txt` training/evaluation manifest for commercial licensing rights, code-vs-data mismatches, "do not train" benchmark flags, and upstream GPT / Claude / Gemini / Llama output restrictions with zero Python dependencies:
+
+```bash
+python3 tools/ab2013-audit.py --input examples/sample-manifest.txt --fail-on barred,no-training
+```
+
+Or drop the composite GitHub Action directly into `.github/workflows/training-data-audit.yml`:
+
+```yaml
+- uses: founden-bot/aidatabroker-mcp@v2026.12.20
+  with:
+    manifest: datasets.txt
+    format: markdown
+    out: training-data-audit.md
+    fail-on: barred,no-training
+    # Optional: unlocks all 785+ vetted datasets via POST /api/datasets/compliance-check
+    api-key: ${{ secrets.AIDATA_BROKER_API_KEY }}
+```
+
+- **Keyless mode:** checks the 134-dataset public selection and 35 upstream model-maker terms at `https://aidata.broker/licensable-datasets/catalog.json`.
+- **Full-catalog mode:** set `AIDATA_BROKER_API_KEY` (Market Data Licence, $490/month or $4,900/year at [aidata.broker/datasets#licence](https://aidata.broker/datasets#licence) or [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-2lgrrjyxpgpbw)).
+- **Interactive browser compliance sheet:** [aidata.broker/licensable-datasets/documentation](https://aidata.broker/licensable-datasets/documentation)
+- **Proprietary commercial dataset sourcing (free buyer request):** [aidata.broker/acquire](https://aidata.broker/acquire#request)
