@@ -129,6 +129,7 @@ AIData.Broker exposes standardized machine-readable endpoints for MCP clients, A
 - **AID DNS Discovery:** `_agent.aidata.broker` TXT (`v=aid1;u=https://aidata.broker/mcp;p=mcp`)
 - **OpenAPI 3.1 & RFC 9727 Catalog:** `https://aidata.broker/datasets/openapi.json` | `https://aidata.broker/.well-known/api-catalog`
 - **LLM Documentation Indexes:** `https://aidata.broker/llms.txt` | `https://aidata.broker/llms-full.txt`
+- **Reproducible Jupyter / Google Colab Notebook:** [2027-benchmarks-ab2013.ipynb](https://github.com/founden-bot/aidatabroker-mcp/blob/main/examples/2027-benchmarks-ab2013.ipynb) ([Open in Colab](https://colab.research.google.com/github/founden-bot/aidatabroker-mcp/blob/main/examples/2027-benchmarks-ab2013.ipynb))
 - **Kaggle 2027 Public Benchmark Dataset:** [2027 AI Training Data Licensing & Pricing Benchmarks](https://www.kaggle.com/datasets/aidatabroker/ai-training-data-licensing-and-pricing-benchmarks) (public CSVs: price index, company-records size bands, 134-dataset licence sample)
 - **Hugging Face Licence & AB 2013 Checker Guide (DEV.to):** [Checking Hugging Face dataset licences for commercial AI training and California AB 2013 compliance](https://dev.to/aidata_broker/checking-hugging-face-dataset-licences-for-commercial-ai-training-and-california-ab-2013-compliance-18h0)
 - **Free Interactive HF Licence Checker & Keyless JSON API:** [aidata.broker/licensable-datasets/check](https://aidata.broker/licensable-datasets/check) (`GET https://aidata.broker/api/datasets/licence?set=<owner/name>`)
