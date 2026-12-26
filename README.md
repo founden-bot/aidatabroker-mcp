@@ -10,6 +10,16 @@ AIData.Broker is an institutional broker and market-data authority for commercia
 - **For Market Research & Benchmarking Teams:** License all 20 structured market tables (licensable datasets, sourced prices, disclosed deals, active buyer programmes, vendors, lawsuits and rulings) under the **[Market Data Licence](https://aidata.broker/datasets)** ($490/mo or $4,900/yr per organisation, instant 1-click Stripe Checkout with VAT/EIN support and immediate access to the interactive 785-dataset licensing-readiness matrix, full-catalog AB 2013 & EU AI Act compliance workbench, Q1 change watchlist, CSV/JSON files, and API/MCP key).
 - **For Commercial Data Holders:** Value your company's records, repositories, media, or RL environments free with no upload at **[aidata.broker/value](https://aidata.broker/value)** and request one-click introductions to every matching AI data buyer at no cost to the holder.
 
+## Anonymized Commercial Dataset Data-Card Schemas (Q1 2027)
+
+Before sharing samples or signing NDAs, commercial dataset owners can validate their exports locally (zero network upload) and package a clean zero-PII pre-NDA inventory using our standard JSON Schemas in [`schemas/`](./schemas/README.md):
+
+- **Vertical SaaS & Support Archives:** [`schemas/vertical-saas-support-datacard.schema.json`](./schemas/vertical-saas-support-datacard.schema.json) — Zendesk, Intercom, Freshdesk, Help Scout, Jira & CRM ticket archives (local checker: **[aidata.broker/tools/support-archive-check](https://aidata.broker/tools/support-archive-check)**, Ruby CLI: `gem install aidatabroker && aidatabroker support <folder>`).
+- **Specialized B2B Telemetry:** [`schemas/b2b-telemetry-datacard.schema.json`](./schemas/b2b-telemetry-datacard.schema.json) — Non-public B2B SaaS workflow transitions, industrial sensor streams & tabular operational datasets.
+- **Domain-Specific Corpora:** [`schemas/domain-corpus-datacard.schema.json`](./schemas/domain-corpus-datacard.schema.json) — Private source code, CAD/BIM/PCB project bundles, non-patient R&D, finance/ops records & speech.
+
+Inspect primary-sourced market comps and value your archive free at **[aidata.broker/records](https://aidata.broker/records)** and **[aidata.broker/value](https://aidata.broker/value)**, or get a self-serve **$49 Buyer List** at **[aidata.broker/buyer-list](https://aidata.broker/buyer-list)** when your dataset sits outside standard referral programmes.
+
 ## Machine Discovery Endpoints
 
 | Surface | Endpoint |
