@@ -5,7 +5,7 @@ Official remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io/)
 AIData.Broker is an institutional broker and market-data authority for commercial AI training data licensing:
 - **For Post-Training, Evaluation & AI-Compliance Teams:** Check commercial licensing rights, code-versus-data licence mismatches, model-output training restrictions (GPT, Claude, Gemini, Llama, DeepSeek, Qwen, Mistral), and published fees across 785 evaluation, training, speech, and multilingual datasets at **[aidata.broker/licensable-datasets](https://aidata.broker/licensable-datasets)**, inspect the keyless catalog at **`GET /licensable-datasets/catalog.json`** or download the free real-column sample at **`GET /licensable-datasets/sample.csv`**, and fill in California AB 2013 & EU AI Act training data documentation at **[aidata.broker/licensable-datasets/documentation](https://aidata.broker/licensable-datasets/documentation)** or via **`search_licensable_datasets`** and **`check_training_datasets`**.
 - **For Vertical & Institutional AI Engineering Teams:** Inspect anonymized, introduction-consented non-clinical commercial supply by vertical, jurisdiction (US, EU, UK & Canada), language, industry, company size, and source system at **[aidata.broker/acquire](https://aidata.broker/acquire)** or via **`browse_pipeline_supply`** and **`GET /acquire/catalog.json`** (no buyer fee, written 9-field datasheet before transfer, anonymous until mutual NDA).
-- **For Market Research & Benchmarking Teams:** License all 20 structured market tables (licensable datasets, sourced prices, disclosed deals, active buyer programmes, vendors, lawsuits and rulings) under the **[Market Data Licence](https://aidata.broker/datasets)** ($490/mo or $4,900/yr per organisation).
+- **For Market Research & Benchmarking Teams:** License all 20 structured market tables (licensable datasets, sourced prices, disclosed deals, active buyer programmes, vendors, lawsuits and rulings) under the **[Market Data Licence](https://aidata.broker/datasets)** ($490/mo or $4,900/yr per organisation, instant 1-click Stripe Checkout with VAT/EIN support and immediate access to the interactive 785-dataset licensing-readiness matrix, full-catalog AB 2013 & EU AI Act compliance workbench, Q1 change watchlist, CSV/JSON files, and API/MCP key).
 - **For Commercial Data Holders:** Value your company's records, repositories, media, or RL environments free with no upload at **[aidata.broker/value](https://aidata.broker/value)** and request one-click introductions to every matching AI data buyer at no cost to the holder.
 
 ## Machine Discovery Endpoints
@@ -13,9 +13,11 @@ AIData.Broker is an institutional broker and market-data authority for commercia
 | Surface | Endpoint |
 |---|---|
 | Remote MCP Server (Streamable HTTP) | `https://aidata.broker/mcp` (alias: `https://aidata.broker/api/mcp`) |
-| Official MCP Registry | `broker.aidata/market` (`v2026.12.18`, 17 live tools) |
+| Official MCP Registry | `broker.aidata/market` (`v2026.12.19`, 17 live tools) |
 | Licensable Datasets Catalog JSON (Keyless) | `https://aidata.broker/licensable-datasets/catalog.json` |
 | Licensable Datasets Free Sample CSV | `https://aidata.broker/licensable-datasets/sample.csv` |
+| AB 2013 & EU AI Act Compliance API (Bearer) | `POST https://aidata.broker/api/datasets/compliance-check` |
+| Dataset Change & Licence-Drift Watchlist API (Bearer) | `GET https://aidata.broker/api/datasets/watchlist` |
 | Anonymized Supply Catalog JSON (Keyless) | `https://aidata.broker/acquire/catalog.json` |
 | Aggregate Price Rates JSON (Keyless) | `https://aidata.broker/rates/summary.json` |
 | 2027 AI Training Data Price Index JSON | `https://aidata.broker/datasets/2027-ai-training-data-price-index/index.json` |
@@ -93,7 +95,7 @@ aidata-broker terms Slack
 
 ### Licensable Datasets, Model-Output Terms & AI Compliance
 - `search_licensable_datasets` - Search 785 evaluation, training (robotics, agent trajectories, code, reasoning, maths, instruction), speech, and multilingual datasets across 405 languages by `area`, `purpose` (`test` or `train`), `made` (`people`, `model`, `robot`, `simulation`, `mixed`), `model` (e.g. `Claude`, `GPT-4`, `DeepSeek-R1`, `Llama`), `language`, `use`, `route`, and `query`, with source quotes, code-vs-data licence checks, model-output terms, and published fees (public selection free; every set with Market Data Licence).
-- `check_training_datasets` - Fill in the public source, owner, size, licence, synthetic-origin, and model-output terms fields required for California AB 2013 (Civil Code 3111) and the EU AI Act (Article 53(1)(d)) public training-data summary for any list of dataset names or Hugging Face / GitHub URLs.
+- `check_training_datasets` - Fill in the public source, owner, size, licence, synthetic-origin, and model-output terms fields required for California AB 2013 (Civil Code 3111) and the EU AI Act (Article 53(1)(d)) public training-data summary for any list of dataset names or Hugging Face / GitHub URLs, with an aggregated `readiness_scorecard` (and full-catalog upstream model-maker alerts with a Market Data Licence key).
 
 ### Buyer Supply Discovery & Matching
 - `browse_pipeline_supply` - Browse strictly anonymized aggregate counts of introduction-consented non-clinical commercial data holders by vertical track (`enterprise-b2b`, `production-code`, `legal-finance`, `european-sovereign`, `cad-engineering`, `rl-evals`, `robotics-embodied`, `geospatial-lidar`, `conversational-speech`), region (`us`, `eu`, `uk-ca`, `other`), language, industry, company size, status (`operating` or `closing`), and source systems (`Slack`, `GitHub`, `QuickBooks`, `CAD`, `ERP`, `Jira`), with datasheet fields and pre-filled `/acquire` links. Never names any holder.
@@ -119,7 +121,7 @@ aidata-broker terms Slack
 
 AIData.Broker exposes standardized machine-readable endpoints for MCP clients, A2A agents, DNS-first resolvers, and LLM crawlers:
 
-- **MCP Streamable HTTP:** `https://aidata.broker/mcp` (Official MCP Registry `broker.aidata/market` v2026.12.18)
+- **MCP Streamable HTTP:** `https://aidata.broker/mcp` (Official MCP Registry `broker.aidata/market` v2026.12.19)
 - **Licensable Datasets Catalog JSON & Free CSV Sample:** `https://aidata.broker/licensable-datasets/catalog.json` | `https://aidata.broker/licensable-datasets/sample.csv`
 - **Anonymized Supply Catalog JSON:** `https://aidata.broker/acquire/catalog.json`
 - **A2A Agent Card (v0.3):** `https://aidata.broker/.well-known/agent-card.json` ([A2A Directory](https://a2a.directory/agents/aidata-broker) | [A2A Registry](https://www.a2a-registry.org/agent/broker.aidata.aidatabroker))
