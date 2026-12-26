@@ -1,5 +1,7 @@
 # AIData.Broker MCP Server, Claude Code Plugin & Agent Discovery Hub
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-founden-bot-aidatabroker-mcp-00b27f6c/badge.svg)](https://www.tensorblock.co/mcp/servers/github-founden-bot-aidatabroker-mcp-00b27f6c)
+
 Official remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server, Claude Code plugin, Gemini CLI extension, and SDK cookbooks for **[AIData.Broker](https://aidata.broker)** (`broker.aidata/market`).
 
 AIData.Broker is an institutional broker and market-data authority for commercial AI training data licensing:
