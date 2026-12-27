@@ -25,7 +25,7 @@ Inspect primary-sourced market comps and value your archive free at **[aidata.br
 | Surface | Endpoint |
 |---|---|
 | Remote MCP Server (Streamable HTTP) | `https://aidata.broker/mcp` (alias: `https://aidata.broker/api/mcp`) |
-| Official MCP Registry | `broker.aidata/market` (`v2026.12.21`, 18 live tools) |
+| Official MCP Registry | `broker.aidata/market` (`v2026.12.27`, 19 live tools) |
 | Live Hugging Face Dataset Licence Check (Keyless) | `GET https://aidata.broker/api/datasets/licence?set=<owner/name>` |
 | Plain-Text AI Dataset Valuation Estimate (Keyless) | `GET https://aidata.broker/value/estimate?kind=<kind>` |
 | Licensable Datasets Catalog JSON (Keyless) | `https://aidata.broker/licensable-datasets/catalog.json` |
@@ -33,6 +33,7 @@ Inspect primary-sourced market comps and value your archive free at **[aidata.br
 | AB 2013 & EU AI Act Compliance API (Bearer) | `POST https://aidata.broker/api/datasets/compliance-check` |
 | Dataset Change & Licence-Drift Watchlist API (Bearer) | `GET https://aidata.broker/api/datasets/watchlist` |
 | Anonymized Supply Catalog JSON (Keyless) | `https://aidata.broker/acquire/catalog.json` |
+| Self-Serve Buyer List Coverage (`get_buyer_list_coverage`) | `https://aidata.broker/buyer-list#coverage` |
 | Aggregate Price Rates JSON (Keyless) | `https://aidata.broker/rates/summary.json` |
 | 2027 AI Training Data Price Index JSON | `https://aidata.broker/datasets/2027-ai-training-data-price-index/index.json` |
 | A2A Agent Card | `https://aidata.broker/.well-known/agent-card.json` |
