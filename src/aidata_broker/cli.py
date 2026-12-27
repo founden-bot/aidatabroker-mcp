@@ -42,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     p_ab.add_argument("datasets", nargs="+", help="One or more dataset names or Hugging Face IDs")
 
     p_rates = sub.add_parser("rates", help="Get market rates by data kind")
-    p_rates.add_argument("--kind", default=None, help="e.g. video, audio-speech, source-code, company-records")
+    p_rates.add_argument("--kind", default=None, help="company, code, video, audio, images, text, environment, physical, people or products")
 
     p_buyers = sub.add_parser("buyers", help="Find active AI data buyers")
     p_buyers.add_argument("--kind", default=None)

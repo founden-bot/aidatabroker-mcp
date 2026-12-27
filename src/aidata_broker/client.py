@@ -107,7 +107,7 @@ class AIDataBrokerClient:
         return self.call_tool("browse_pipeline_supply", args)
 
     def get_buyer_list_coverage(self, kind: Optional[str] = None) -> Any:
-        """Get live non-partner direct buyer counts, published rate counts, and verified intake email counts by modality."""
+        """Count, by kind of data, the direct buyers outside our introductions, how many publish a figure for what they pay and how many an email for sellers."""
         args = {"kind": kind} if kind else {}
         return self.call_tool("get_buyer_list_coverage", args)
 

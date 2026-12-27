@@ -14,9 +14,9 @@ AIData.Broker is an institutional broker and market-data authority for commercia
 
 Before sharing samples or signing NDAs, commercial dataset owners can validate their exports locally (zero network upload) and package a clean zero-PII pre-NDA inventory using our standard JSON Schemas in [`schemas/`](./schemas/README.md):
 
-- **Vertical SaaS & Support Archives:** [`schemas/vertical-saas-support-datacard.schema.json`](./schemas/vertical-saas-support-datacard.schema.json) — Zendesk, Intercom, Freshdesk, Help Scout, Jira & CRM ticket archives (local checker: **[aidata.broker/tools/support-archive-check](https://aidata.broker/tools/support-archive-check)**, Ruby CLI: `gem install aidatabroker && aidatabroker support <folder>`).
-- **Specialized B2B Telemetry:** [`schemas/b2b-telemetry-datacard.schema.json`](./schemas/b2b-telemetry-datacard.schema.json) — Non-public B2B SaaS workflow transitions, industrial sensor streams & tabular operational datasets.
-- **Domain-Specific Corpora:** [`schemas/domain-corpus-datacard.schema.json`](./schemas/domain-corpus-datacard.schema.json) — Private source code, CAD/BIM/PCB project bundles, non-patient R&D, finance/ops records & speech.
+- **Vertical SaaS & Support Archives:** [`schemas/vertical-saas-support-datacard.schema.json`](./schemas/vertical-saas-support-datacard.schema.json): Zendesk, Intercom, Freshdesk, Help Scout, Jira & CRM ticket archives (local checker: **[aidata.broker/tools/support-archive-check](https://aidata.broker/tools/support-archive-check)**, Ruby CLI: `gem install aidatabroker && aidatabroker support <folder>`).
+- **Specialized B2B Telemetry:** [`schemas/b2b-telemetry-datacard.schema.json`](./schemas/b2b-telemetry-datacard.schema.json): Non-public B2B SaaS workflow transitions, industrial sensor streams & tabular operational datasets.
+- **Domain-Specific Corpora:** [`schemas/domain-corpus-datacard.schema.json`](./schemas/domain-corpus-datacard.schema.json): Private source code, CAD/BIM/PCB project bundles, non-patient R&D, finance/ops records & speech.
 
 Inspect primary-sourced market comps and value your archive free at **[aidata.broker/records](https://aidata.broker/records)** and **[aidata.broker/value](https://aidata.broker/value)**, or get a self-serve **$49 Buyer List** at **[aidata.broker/buyer-list](https://aidata.broker/buyer-list)** when your dataset sits outside standard referral programmes.
 
@@ -52,8 +52,8 @@ Inspect primary-sourced market comps and value your archive free at **[aidata.br
 
 - **Browser / Python CLI (zero upload):** [aidata.broker/tools/support-archive-check](https://aidata.broker/tools/support-archive-check) · [`tools/support-archive.py`](tools/support-archive.py)
 - **RubyGems CLI (Vertical SaaS / Rails teams):** `gem install aidatabroker` ([rubygems.org/gems/aidatabroker](https://rubygems.org/gems/aidatabroker))
-  - `aidatabroker support <folder>` — Audits Zendesk, Intercom, Freshdesk, Help Scout, Jira Service Management, HubSpot and Salesforce exports locally for patient PHI, API tokens/PCI digits, legal-hold/DPA queues, raw customer PII, bot noise, outcome metadata, engineering escalations and runbooks.
-  - `aidatabroker cad <folder>` — Audits CAD, BIM, PCB, STEP, IFC and BOM folders locally for ITAR/EAR export controls, customer-NDA markers and title-block emails.
+  - `aidatabroker support <folder>`: Audits Zendesk, Intercom, Freshdesk, Help Scout, Jira Service Management, HubSpot and Salesforce exports locally for patient PHI, API tokens/PCI digits, legal-hold/DPA queues, raw customer PII, bot noise, outcome metadata, engineering escalations and runbooks.
+  - `aidatabroker cad <folder>`: Audits CAD, BIM, PCB, STEP, IFC and BOM folders locally for ITAR/EAR export controls, customer-NDA markers and title-block emails.
 
 ## Quick Start by Client
 
@@ -119,7 +119,7 @@ aidata-broker terms Slack
 
 ---
 
-## Live Tools (18 Read-Only Tools)
+## Live Tools (19 Read-Only Tools)
 
 ### Licensable Datasets, Model-Output Terms & AI Compliance
 - `check_dataset_licence` - Check any public Hugging Face dataset by name or URL (e.g. `openai/gsm8k`, `lerobot/pusht`) for commercial AI-training rights, tag-vs-README contradictions, code-only licences, upstream AI model-output limits and commercial alternatives.

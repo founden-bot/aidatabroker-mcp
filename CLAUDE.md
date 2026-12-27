@@ -3,7 +3,7 @@
 AIData.Broker (`https://aidata.broker`) is an institutional broker and market-data authority for commercial AI training data licensing.
 
 ## Machine Discovery Endpoints
-- **Remote MCP Server (Streamable HTTP):** `https://aidata.broker/mcp` (alias: `https://aidata.broker/api/mcp`, 17 live tools, v2026.12.18)
+- **Remote MCP Server (Streamable HTTP):** `https://aidata.broker/mcp` (alias: `https://aidata.broker/api/mcp`, 19 live tools, v2026.12.27)
 - **Licensable Datasets Catalog JSON (Keyless):** `https://aidata.broker/licensable-datasets/catalog.json`
 - **Licensable Datasets Free Sample CSV:** `https://aidata.broker/licensable-datasets/sample.csv`
 - **Anonymized Commercial Supply Catalog JSON (Keyless):** `https://aidata.broker/acquire/catalog.json`
@@ -19,7 +19,7 @@ AIData.Broker (`https://aidata.broker`) is an institutional broker and market-da
 
 ## Core Surfaces
 - **Licensable Evaluation, Training & Speech Datasets:** `https://aidata.broker/licensable-datasets` (plus `/evaluation`, `/robotics`, `/agents`, `/reasoning`, `/speech`, `/languages`, `/model-outputs`, and the AB 2013 / EU AI Act training data sheet at `/documentation`; query via `search_licensable_datasets` and `check_training_datasets`).
-- **Enterprise AI-Lab Dataset Sourcing & Anonymized Catalog (Free Request):** `https://aidata.broker/acquire` (filter by vertical, modality, US/EU/UK jurisdiction, language, industry, company size, or source system; query via `browse_pipeline_supply` or `/acquire/catalog.json`). Clinical patient records and India-based publishers are excluded.
+- **Enterprise AI-Lab Dataset Sourcing & Anonymized Catalog (Free Request):** `https://aidata.broker/acquire` (filter by vertical, modality, US/EU/UK jurisdiction, language, industry, company size, or source system; query via `browse_pipeline_supply` or `/acquire/catalog.json`). Clinical patient records are left out.
 - **Market Data Licence (Full API, CSV, JSON & MCP Access, $490/mo or $4,900/yr):** `https://aidata.broker/datasets`
 - **Free Company Data Valuation & Buyer Introductions:** `https://aidata.broker/value`
 - **Buyer Programme Directory:** `https://aidata.broker/buyers`
