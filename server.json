@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "broker.aidata/market",
   "title": "AIData.Broker",
-  "description": "AI training data prices, buyer terms (Turing, micro1, Handshake), free valuation & $49 buyer list.",
-  "version": "2026.12.26",
-  "websiteUrl": "https://aidata.broker/records",
+  "description": "Gets companies' data to the AI buyers that pay for it: prices, buyers, deals and a free valuation.",
+  "version": "2026.12.27",
+  "websiteUrl": "https://aidata.broker/mcp-server",
   "icons": [
     {
       "src": "https://aidata.broker/brand/icon.svg",
