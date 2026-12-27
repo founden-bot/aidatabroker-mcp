@@ -109,9 +109,9 @@ Go to **Settings -> Apps & Connectors -> Advanced settings (Developer mode)**, c
 - **Node.js ESM Client:** [`examples/query-mcp.mjs`](examples/query-mcp.mjs)
 
 ### 7. Python Client & CLI (`aidata-broker`)
-Install directly from GitHub (zero external dependencies, Python 3.9+):
+From [PyPI](https://pypi.org/project/aidata-broker/), with no dependencies (Python 3.9+):
 ```bash
-pip install git+https://github.com/founden-bot/aidatabroker-mcp.git
+pip install aidata-broker
 aidata-broker rates --kind video
 aidata-broker buyers --kind source-code
 aidata-broker terms Slack

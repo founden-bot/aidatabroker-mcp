@@ -37,7 +37,7 @@ class AIDataBrokerClient:
         headers = {
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
-            "User-Agent": "aidata-broker-python/2026.12.27",
+            "User-Agent": "aidata-broker-python/2026.12.28",
         }
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
