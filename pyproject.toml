@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aidata-broker"
-version = "2026.12.26"
-description = "Official Python client and CLI for AIData.Broker: query AI training data market rates, Dec 2026 buyer terms (Turing, micro1, Handshake AI), disclosed deals, SaaS export terms, and dataset valuations via MCP."
+version = "2026.12.27"
+description = "Official Python client and CLI for AIData.Broker: AI training data market rates, anonymized Q1 commercial supply, Hugging Face licence checks, buyer terms, valuations, and self-serve buyer-list coverage via MCP."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.9"
 authors = [{name = "AIData.Broker", email = "hello@aidata.broker"}]
-keywords = ["ai-training-data", "data-licensing", "mcp", "dataset-valuation", "ai-labs", "benchmarks"]
+keywords = ["ai-training-data", "data-licensing", "mcp", "dataset-valuation", "ai-labs", "benchmarks", "ab-2013", "eu-ai-act"]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
@@ -21,13 +21,13 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://aidata.broker/records"
-"Buyer Comparison" = "https://aidata.broker/guides/company-data-buyer-programs-compared"
+Homepage = "https://aidata.broker/mcp-server"
+"Anonymized Q1 Supply Catalog" = "https://aidata.broker/acquire/catalog.json"
+"Buy AI Training Data" = "https://aidata.broker/acquire"
 "Free Valuation" = "https://aidata.broker/value"
-"Self-Serve $49 Buyer List" = "https://aidata.broker/buyer-list"
-Documentation = "https://aidata.broker/mcp-server"
-Repository = "https://github.com/founden-bot/aidatabroker-mcp"
+"Self-Serve Buyer List" = "https://aidata.broker/buyer-list"
 "Market Data Licence" = "https://aidata.broker/datasets"
+Repository = "https://github.com/founden-bot/aidatabroker-mcp"
 
 [project.scripts]
 aidata-broker = "aidata_broker.cli:main"
