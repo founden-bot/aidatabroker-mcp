@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 
 from .client import AIDataBrokerClient
 
@@ -12,11 +11,35 @@ from .client import AIDataBrokerClient
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="aidata-broker",
-        description="Query AIData.Broker AI training data prices, buyer terms, deals, and valuations.",
+        description="Query AIData.Broker AI training data prices, anonymized Q1 supply, dataset licences, buyer terms, and valuations.",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("tools", help="List available MCP tools")
+
+    p_pipe = sub.add_parser("pipeline", help="Browse anonymized commercial supply cohorts for AI labs")
+    p_pipe.add_argument("--kind", default=None)
+    p_pipe.add_argument("--vertical", default=None)
+    p_pipe.add_argument("--region", default=None, choices=["us", "eu", "uk-ca", "other"])
+    p_pipe.add_argument("--industry", default=None)
+    p_pipe.add_argument("--system", default=None)
+    p_pipe.add_argument("--status", default=None, choices=["operating", "closing"])
+
+    p_bl = sub.add_parser("buyer-list", help="Get direct non-partner buyer list coverage by modality")
+    p_bl.add_argument("--kind", default=None)
+
+    p_lc = sub.add_parser("licence-check", help="Check commercial use licence for a Hugging Face dataset")
+    p_lc.add_argument("dataset", help="Hugging Face dataset ID or URL (e.g. openai/gsm8k)")
+
+    p_ds = sub.add_parser("datasets", help="Search licensable evaluation, training, robotics, agent, and speech datasets")
+    p_ds.add_argument("--area", default=None)
+    p_ds.add_argument("--purpose", default=None)
+    p_ds.add_argument("--use", default=None)
+    p_ds.add_argument("--query", default=None)
+    p_ds.add_argument("--limit", type=int, default=10)
+
+    p_ab = sub.add_parser("ab2013", help="Fill an AB 2013 & EU AI Act training-data sheet for dataset names")
+    p_ab.add_argument("datasets", nargs="+", help="One or more dataset names or Hugging Face IDs")
 
     p_rates = sub.add_parser("rates", help="Get market rates by data kind")
     p_rates.add_argument("--kind", default=None, help="e.g. video, audio-speech, source-code, company-records")
@@ -41,6 +64,25 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "tools":
         out = [{"name": t.get("name"), "title": t.get("title")} for t in client.list_tools()]
+    elif args.cmd == "pipeline":
+        out = client.browse_pipeline_supply(
+            kind=args.kind,
+            vertical=args.vertical,
+            region=args.region,
+            industry=args.industry,
+            system=args.system,
+            status=args.status,
+        )
+    elif args.cmd == "buyer-list":
+        out = client.get_buyer_list_coverage(kind=args.kind)
+    elif args.cmd == "licence-check":
+        out = client.check_dataset_licence(args.dataset)
+    elif args.cmd == "datasets":
+        out = client.search_licensable_datasets(
+            area=args.area, purpose=args.purpose, use=args.use, query=args.query, limit=args.limit
+        )
+    elif args.cmd == "ab2013":
+        out = client.check_training_datasets(args.datasets)
     elif args.cmd == "rates":
         out = client.get_market_rates(kind=args.kind)
     elif args.cmd == "buyers":
