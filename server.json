@@ -3,8 +3,12 @@
   "name": "broker.aidata/market",
   "title": "AIData.Broker",
   "description": "Gets companies' data to the AI buyers that pay for it: prices, buyers, deals and a free valuation.",
-  "version": "2026.12.27",
+  "version": "2026.12.28",
   "websiteUrl": "https://aidata.broker/mcp-server",
+  "repository": {
+    "url": "https://github.com/founden-bot/aidatabroker-mcp",
+    "source": "github"
+  },
   "icons": [
     {
       "src": "https://aidata.broker/brand/icon.svg",

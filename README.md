@@ -25,7 +25,7 @@ Inspect primary-sourced market comps and value your archive free at **[aidata.br
 | Surface | Endpoint |
 |---|---|
 | Remote MCP Server (Streamable HTTP) | `https://aidata.broker/mcp` (alias: `https://aidata.broker/api/mcp`) |
-| Official MCP Registry | `broker.aidata/market` (`v2026.12.27`, 19 live tools) |
+| Official MCP Registry | `broker.aidata/market` (`v2026.12.28`, 19 live tools) |
 | Live Hugging Face Dataset Licence Check (Keyless) | `GET https://aidata.broker/api/datasets/licence?set=<owner/name>` |
 | Plain-Text AI Dataset Valuation Estimate (Keyless) | `GET https://aidata.broker/value/estimate?kind=<kind>` |
 | Licensable Datasets Catalog JSON (Keyless) | `https://aidata.broker/licensable-datasets/catalog.json` |

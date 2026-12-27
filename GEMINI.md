@@ -3,7 +3,7 @@
 AIData.Broker (`https://aidata.broker`) is an institutional broker and market-data authority for commercial AI training data licensing.
 
 ## Machine Discovery Endpoints
-- **Remote MCP Server (Streamable HTTP):** `https://aidata.broker/mcp` (alias: `https://aidata.broker/api/mcp`, 19 live tools, v2026.12.27)
+- **Remote MCP Server (Streamable HTTP):** `https://aidata.broker/mcp` (alias: `https://aidata.broker/api/mcp`, 19 live tools, v2026.12.28)
 - **Licensable Datasets Catalog JSON (Keyless):** `https://aidata.broker/licensable-datasets/catalog.json`
 - **Licensable Datasets Free Sample CSV:** `https://aidata.broker/licensable-datasets/sample.csv`
 - **Anonymized Commercial Supply Catalog JSON (Keyless):** `https://aidata.broker/acquire/catalog.json`

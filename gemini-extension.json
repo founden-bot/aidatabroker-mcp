@@ -1,6 +1,6 @@
 {
   "name": "aidata-broker",
-  "version": "2026.12.27",
+  "version": "2026.12.28",
   "description": "See what AI training data sells for, who buys it and on what terms, whether a dataset may be used commercially, and what your own data could be worth. 19 read-only tools, each answer with its source. No key or account needed.",
   "mcpServers": {
     "aidatabroker": {
