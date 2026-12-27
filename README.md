@@ -85,7 +85,8 @@ gemini extensions install https://github.com/founden-bot/aidatabroker-mcp
 codex mcp add aidatabroker --url https://aidata.broker/mcp
 ```
 
-### 5. Cursor, Windsurf, Cline & VS Code (`.mcp.json`)
+### 5. Cursor
+[**Add to Cursor**](https://cursor.com/install-mcp?name=aidatabroker&config=eyJ1cmwiOiJodHRwczovL2FpZGF0YS5icm9rZXIvbWNwIn0%3D), or put this in `.cursor/mcp.json`:
 ```json
 {
   "mcpServers": {
@@ -96,10 +97,19 @@ codex mcp add aidatabroker --url https://aidata.broker/mcp
 }
 ```
 
-### 5. ChatGPT
+### 6. VS Code
+[**Add to VS Code**](https://vscode.dev/redirect/mcp/install?name=aidatabroker&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Faidata.broker%2Fmcp%22%7D), or run:
+```bash
+code --add-mcp '{"name":"aidatabroker","type":"http","url":"https://aidata.broker/mcp"}'
+```
+
+### 7. Perplexity
+Open **Plugins** in the sidebar, then **Add custom -> Add MCP connector**. Choose **Remote**, give it a name, paste `https://aidata.broker/mcp` and add it.
+
+### 8. ChatGPT
 Go to **Settings -> Apps & Connectors -> Advanced settings (Developer mode)**, create a connector pointing to `https://aidata.broker/mcp` with no authentication, and enable it in chat.
 
-### 6. Programmatic SDK Cookbooks (`examples/`)
+### 9. Programmatic SDK Cookbooks (`examples/`)
 - **Robotics & Multimodal Dataset Licensing & Pricing Audit (Keyless Python):** [`examples/robotics-licensing-audit.py`](examples/robotics-licensing-audit.py)
 - **Browse Anonymized Supply Pipeline (Catalog JSON + MCP):** [`examples/browse-pipeline-supply.py`](examples/browse-pipeline-supply.py)
 - **Anthropic Claude Python SDK (native MCP):** [`examples/anthropic-claude-mcp.py`](examples/anthropic-claude-mcp.py)
@@ -108,7 +118,7 @@ Go to **Settings -> Apps & Connectors -> Advanced settings (Developer mode)**, c
 - **Interactive Jupyter / Google Colab Notebook:** [`examples/ai-training-data-market-benchmarks.ipynb`](examples/ai-training-data-market-benchmarks.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/aidatabroker-mcp/blob/main/examples/ai-training-data-market-benchmarks.ipynb)
 - **Node.js ESM Client:** [`examples/query-mcp.mjs`](examples/query-mcp.mjs)
 
-### 7. Python Client & CLI (`aidata-broker`)
+### 10. Python Client & CLI (`aidata-broker`)
 From [PyPI](https://pypi.org/project/aidata-broker/), with no dependencies (Python 3.9+):
 ```bash
 pip install aidata-broker
