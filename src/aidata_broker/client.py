@@ -12,12 +12,13 @@ DEFAULT_BASE_URL = "https://aidata.broker"
 
 
 class AIDataBrokerClient:
-    """Read-only Python client for AIData.Broker market rates, buyer terms, deals, and valuations.
+    """Read-only Python client for AIData.Broker market rates, buyer terms, anonymized supply, dataset licences, and valuations.
 
     Connect without an API key for computed market rates, buyer rules, court rulings,
-    software export terms, dataset valuations, and public sample rows. Pass a Market Data
-    Licence API key (https://aidata.broker/datasets) or set AIDATABROKER_API_KEY to query
-    every row across all 18 structured tables.
+    software export terms, anonymized Q1 commercial supply cohorts, direct buyer-list coverage,
+    Hugging Face commercial-licence checks, dataset valuations, and public sample rows.
+    Pass a Market Data Licence API key (https://aidata.broker/datasets) or set
+    AIDATABROKER_API_KEY to query every row across all structured tables.
     """
 
     def __init__(
@@ -36,7 +37,7 @@ class AIDataBrokerClient:
         headers = {
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
-            "User-Agent": "aidata-broker-python/2026.12.13",
+            "User-Agent": "aidata-broker-python/2026.12.27",
         }
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
@@ -51,7 +52,6 @@ class AIDataBrokerClient:
         )
         with urllib.request.urlopen(req, timeout=self.timeout) as resp:
             raw = resp.read().decode("utf-8")
-        # Support both JSON and SSE framed responses
         if raw.lstrip().startswith("event:") or raw.lstrip().startswith("data:"):
             for line in raw.splitlines():
                 if line.startswith("data:"):
@@ -77,6 +77,99 @@ class AIDataBrokerClient:
             except ValueError:
                 return text
         return res
+
+    def browse_pipeline_supply(
+        self,
+        kind: Optional[str] = None,
+        vertical: Optional[str] = None,
+        region: Optional[str] = None,
+        industry: Optional[str] = None,
+        system: Optional[str] = None,
+        status: Optional[str] = None,
+        ongoing: Optional[bool] = None,
+    ) -> Any:
+        """Browse strictly anonymized Q1 commercial supply cohorts, vertical tracks, and datasheet fields."""
+        args: Dict[str, Any] = {}
+        if kind:
+            args["kind"] = kind
+        if vertical:
+            args["vertical"] = vertical
+        if region:
+            args["region"] = region
+        if industry:
+            args["industry"] = industry
+        if system:
+            args["system"] = system
+        if status:
+            args["status"] = status
+        if ongoing is not None:
+            args["ongoing"] = ongoing
+        return self.call_tool("browse_pipeline_supply", args)
+
+    def get_buyer_list_coverage(self, kind: Optional[str] = None) -> Any:
+        """Get live non-partner direct buyer counts, published rate counts, and verified intake email counts by modality."""
+        args = {"kind": kind} if kind else {}
+        return self.call_tool("get_buyer_list_coverage", args)
+
+    def check_dataset_licence(self, dataset: str) -> Any:
+        """Check whether a public Hugging Face dataset can be used commercially (card text + model-output terms)."""
+        return self.call_tool("check_dataset_licence", {"dataset": dataset})
+
+    def search_licensable_datasets(
+        self,
+        area: Optional[str] = None,
+        purpose: Optional[str] = None,
+        made: Optional[str] = None,
+        model: Optional[str] = None,
+        language: Optional[str] = None,
+        use: Optional[str] = None,
+        route: Optional[str] = None,
+        query: Optional[str] = None,
+        limit: int = 10,
+    ) -> Any:
+        """Search licensable evaluation, training, robotics, agent, reasoning, and speech datasets."""
+        args: Dict[str, Any] = {"limit": limit}
+        for key, val in (
+            ("area", area),
+            ("purpose", purpose),
+            ("made", made),
+            ("model", model),
+            ("language", language),
+            ("use", use),
+            ("route", route),
+            ("query", query),
+        ):
+            if val:
+                args[key] = val
+        return self.call_tool("search_licensable_datasets", args)
+
+    def check_training_datasets(self, datasets: List[str]) -> Any:
+        """Generate an AB 2013 & EU AI Act training-data compliance summary sheet for named datasets."""
+        return self.call_tool("check_training_datasets", {"datasets": datasets})
+
+    def estimate_dataset_value(self, kind: str, answers: Optional[Dict[str, Any]] = None) -> Any:
+        """Estimate aggregate US dollar valuation range and market-rate benchmarks for a dataset."""
+        args: Dict[str, Any] = {"kind": kind}
+        if answers:
+            args["answers"] = answers
+        return self.call_tool("estimate_dataset_value", args)
+
+    def match_ai_data_buyers(
+        self,
+        kind: Optional[str] = None,
+        country: Optional[str] = None,
+        query: Optional[str] = None,
+        limit: int = 10,
+    ) -> Any:
+        """Match active AI data buyers by modality, geography, or keyword."""
+        args: Dict[str, Any] = {"limit": limit}
+        if kind:
+            args["kind"] = kind
+        if country:
+            args["country"] = country
+        if query:
+            args["query"] = query
+        return self.call_tool("match_ai_data_buyers", args)
 
     def get_market_rates(self, kind: Optional[str] = None) -> Any:
         """Return normalised market rate medians and ranges by kind and market side."""
@@ -120,5 +213,5 @@ class AIDataBrokerClient:
         return self.call_tool("value_data", args)
 
     def list_datasets(self) -> Any:
-        """List all 18 structured tables, row counts, and Market Data Licence terms."""
+        """List all structured tables, row counts, and Market Data Licence terms."""
         return self.call_tool("list_datasets", {})
