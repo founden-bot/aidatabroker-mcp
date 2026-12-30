@@ -140,7 +140,7 @@ aidata-broker terms Slack
 - `check_training_datasets` - Fill in the public source, owner, size, licence, synthetic-origin, and model-output terms fields required for California AB 2013 (Civil Code 3111) and the EU AI Act (Article 53(1)(d)) public training-data summary for any list of dataset names or Hugging Face / GitHub URLs, with an aggregated `readiness_scorecard` (and full-catalog upstream model-maker alerts with a Market Data Licence key).
 
 ### Buyer Supply Discovery & Matching
-- `browse_pipeline_supply` - Browse strictly anonymized aggregate counts of introduction-consented non-clinical commercial data holders by vertical track (`enterprise-b2b`, `production-code`, `legal-finance`, `european-sovereign`, `cad-engineering`, `rl-evals`, `robotics-embodied`, `geospatial-lidar`, `conversational-speech`), region (`us`, `eu`, `uk-ca`, `other`), language, industry, company size, status (`operating` or `closing`), and source systems (`Slack`, `GitHub`, `QuickBooks`, `CAD`, `ERP`, `Jira`), with datasheet fields and pre-filled `/acquire` links. Never names any holder.
+- `browse_pipeline_supply` - Browse strictly anonymized aggregate counts of introduction-consented non-clinical commercial data holders across all 17 vertical tracks (`enterprise-b2b`, `production-code`, `legal-finance`, `european-sovereign`, `cad-engineering`, `rl-evals`, `customer-support`, `construction-trades`, `erp-operations`, `agent-trajectories`, `scientific-rd`, `robotics-embodied`, `geospatial-lidar`, `conversational-speech`, `recorded-calls`, `video-footage`, `text-publications`), region (`us`, `eu`, `uk-ca`, `other`), language, industry, company size, status (`operating` or `closing`), and source systems (`Slack`, `GitHub`, `QuickBooks`, `CAD`, `ERP`, `Jira`, `Zendesk`, `Procore`), with datasheet fields and pre-filled `/acquire` links (including dedicated cohort pages `/acquire/customer-support`, `/acquire/construction-trades`, and `/acquire/erp-operations`). Never names any holder.
 - `find_lots` - Commercial data lots publicly listed across brokers' catalogues, normalised into one vocabulary.
 - `find_vendors` - AI training data, RL environment, and evaluation vendors (public selection free; full directory with Market Data Licence).
 - `find_buyers` & `match_ai_data_buyers` - Active AI training data buyers, what they buy, published pay ranges, eligibility rules, and payment terms.
@@ -163,7 +163,7 @@ aidata-broker terms Slack
 
 AIData.Broker exposes standardized machine-readable endpoints for MCP clients, A2A agents, DNS-first resolvers, and LLM crawlers:
 
-- **MCP Streamable HTTP:** `https://aidata.broker/mcp` (Official MCP Registry `broker.aidata/market` v2026.12.21, 18 tools including `check_dataset_licence`)
+- **MCP Streamable HTTP:** `https://aidata.broker/mcp` (Official MCP Registry `broker.aidata/market` v2026.12.29, 19 tools including `browse_pipeline_supply` and `check_dataset_licence`)
 - **Licensable Datasets Catalog JSON & Free CSV Sample:** `https://aidata.broker/licensable-datasets/catalog.json` | `https://aidata.broker/licensable-datasets/sample.csv`
 - **Anonymized Supply Catalog JSON:** `https://aidata.broker/acquire/catalog.json`
 - **A2A Agent Card (v0.3):** `https://aidata.broker/.well-known/agent-card.json` ([A2A Directory](https://a2a.directory/agents/aidata-broker) | [A2A Registry](https://www.a2a-registry.org/agent/broker.aidata.aidatabroker))
