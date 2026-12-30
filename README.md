@@ -7,6 +7,7 @@ Official remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io/)
 AIData.Broker is an institutional broker and market-data authority for commercial AI training data licensing:
 - **For Post-Training, Evaluation & AI-Compliance Teams:** Check commercial licensing rights, code-versus-data licence mismatches, model-output training restrictions (GPT, Claude, Gemini, Llama, DeepSeek, Qwen, Mistral), and published fees across 785 evaluation, training, speech, and multilingual datasets at **[aidata.broker/licensable-datasets](https://aidata.broker/licensable-datasets)**, inspect the keyless catalog at **`GET /licensable-datasets/catalog.json`** or download the free real-column sample at **`GET /licensable-datasets/sample.csv`**, check any public Hugging Face dataset live at **[aidata.broker/licensable-datasets/check](https://aidata.broker/licensable-datasets/check)** (keyless **`GET /api/datasets/licence?set=owner/name`** or MCP tool **`check_dataset_licence`**), and fill in California AB 2013 & EU AI Act training data documentation at **[aidata.broker/licensable-datasets/documentation](https://aidata.broker/licensable-datasets/documentation)** or via **`search_licensable_datasets`** and **`check_training_datasets`**.
 - **For Vertical & Institutional AI Engineering Teams:** Inspect anonymized, introduction-consented non-clinical commercial supply by vertical, jurisdiction (US, EU, UK & Canada), language, industry, company size, and source system at **[aidata.broker/acquire](https://aidata.broker/acquire)** or via **`browse_pipeline_supply`** and **`GET /acquire/catalog.json`** (no buyer fee, written 9-field datasheet before transfer, anonymous until mutual NDA).
+- **For Economic Consulting, IP Valuation & Copyright Damages Teams:** Audit 1,879 sourced AI training data price observations, realized licensing deals, copyright settlements, and buyer contract clauses with primary source URLs and Wayback Machine snapshots at **[aidata.broker/comparables](https://aidata.broker/comparables)** (instant self-serve Market Data Licence at **[aidata.broker/datasets](https://aidata.broker/datasets)**).
 - **For Market Research & Benchmarking Teams:** License all 20 structured market tables (licensable datasets, sourced prices, disclosed deals, active buyer programmes, vendors, lawsuits and rulings) under the **[Market Data Licence](https://aidata.broker/datasets)** ($490/mo or $4,900/yr per organisation, instant 1-click Stripe Checkout with VAT/EIN support and immediate access to the interactive 785-dataset licensing-readiness matrix, full-catalog AB 2013 & EU AI Act compliance workbench, Q1 change watchlist, CSV/JSON files, and API/MCP key).
 - **For Commercial Data Holders:** Value your company's records, repositories, media, or RL environments free with no upload at **[aidata.broker/value](https://aidata.broker/value)** and request one-click introductions to every matching AI data buyer at no cost to the holder.
 
@@ -25,7 +26,7 @@ Inspect primary-sourced market comps and value your archive free at **[aidata.br
 | Surface | Endpoint |
 |---|---|
 | Remote MCP Server (Streamable HTTP) | `https://aidata.broker/mcp` (alias: `https://aidata.broker/api/mcp`) |
-| Official MCP Registry | `broker.aidata/market` (`v2026.12.28`, 19 live tools) |
+| Official MCP Registry | `broker.aidata/market` (`v2026.12.29`, 19 live tools) |
 | Live Hugging Face Dataset Licence Check (Keyless) | `GET https://aidata.broker/api/datasets/licence?set=<owner/name>` |
 | Plain-Text AI Dataset Valuation Estimate (Keyless) | `GET https://aidata.broker/value/estimate?kind=<kind>` |
 | Licensable Datasets Catalog JSON (Keyless) | `https://aidata.broker/licensable-datasets/catalog.json` |
@@ -37,6 +38,8 @@ Inspect primary-sourced market comps and value your archive free at **[aidata.br
 | Aggregate Price Rates JSON (Keyless) | `https://aidata.broker/rates/summary.json` |
 | 2027 AI Training Data Price Index JSON | `https://aidata.broker/datasets/2027-ai-training-data-price-index/index.json` |
 | A2A Agent Card | `https://aidata.broker/.well-known/agent-card.json` |
+| Personal Agent Protocol Card | `https://aidata.broker/.well-known/poppy.json` |
+| Buyer Introductions Desk (Standard 10% Success Terms) | `https://aidata.broker/acquire/introductions` |
 | MCP Discovery Card | `https://aidata.broker/.well-known/mcp.json` |
 | AgentRoot DNS Manifest | `https://aidata.broker/.well-known/agentroot.json` |
 | RFC 9727 API Catalog | `https://aidata.broker/.well-known/api-catalog` |
