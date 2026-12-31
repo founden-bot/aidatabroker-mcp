@@ -1,0 +1,30 @@
+{
+  "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
+  "name": "aidata-broker",
+  "displayName": "AIData.Broker",
+  "version": "2026.12.29",
+  "description": "AI training data market rates, sourced prices, buyer terms, Hugging Face dataset licence checks, AB 2013/EU AI Act training-data sheets, and free dataset valuations. 23 free read-only MCP tools with every figure sourced.",
+  "author": {
+    "name": "AIData.Broker (O-mega Enterprise, Inc.)",
+    "email": "hello@aidata.broker",
+    "url": "https://aidata.broker"
+  },
+  "homepage": "https://aidata.broker/mcp-server",
+  "repository": "https://github.com/founden-bot/aidatabroker-mcp",
+  "license": "MIT",
+  "logo": "https://aidata.broker/brand/icon.svg",
+  "keywords": [
+    "mcp",
+    "ai-training-data",
+    "data-licensing",
+    "dataset-valuation",
+    "ai-labs",
+    "benchmarks",
+    "ab-2013",
+    "eu-ai-act",
+    "huggingface",
+    "aidata-broker"
+  ],
+  "skills": "./plugins/aidata-broker/skills",
+  "mcpServers": "./.mcp.json"
+}
