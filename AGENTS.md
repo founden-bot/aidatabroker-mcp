@@ -3,11 +3,15 @@
 AIData.Broker (`https://aidata.broker`) is an institutional broker and market-data authority for commercial AI training data licensing.
 
 ## Machine Discovery Endpoints
-- **Remote MCP Server (Streamable HTTP):** `https://aidata.broker/mcp` (alias: `https://aidata.broker/api/mcp`, 19 live tools, v2026.12.29)
-- **Hugging Face Commercial Licence Checker:** `https://aidata.broker/licensable-datasets/check` (also MCP tool `check_dataset_licence`)
-- **Licensable Datasets Catalog JSON (Keyless):** `https://aidata.broker/licensable-datasets/catalog.json`
-- **Licensable Datasets Free Sample CSV:** `https://aidata.broker/licensable-datasets/sample.csv`
-- **Anonymized Commercial Supply Catalog JSON (Keyless):** `https://aidata.broker/acquire/catalog.json` (17 live commercial vertical tracks)
+- **Remote MCP Server (Streamable HTTP):** `https://aidata.broker/mcp` (alias: `https://aidata.broker/api/mcp`, 23 live read-only tools, v2026.12.29)
+- **Upfront-Verified Commercial Supply Catalog:** `https://aidata.broker/acquire/verified`
+- **Pre-Licensing Provenance, Rights-Chain & Schema Qualifier (Keyless API + UI):** `https://aidata.broker/acquire/qualify` (`GET/POST https://aidata.broker/api/acquire/qualify`, MCP tool `qualify_purchase_fit`)
+- **MLCommons Croissant 1.0 Commercial Supply DataCatalog (Keyless JSON-LD with typed recordSets):** `https://aidata.broker/acquire/croissant.json`
+- **Atom 1.0 / WebSub Commercial Supply Feed:** `https://aidata.broker/acquire/feed.xml`
+- **Anonymized Commercial Supply Catalog JSON (Keyless):** `https://aidata.broker/acquire/catalog.json` (17 live commercial vertical tracks across enterprise B2B, source code, robotics/teleoperation, multimodal video/speech/geospatial, CAD/BIM, and RL evals)
+- **Market Data Licence Pre-Purchase Verifier & Exact-Schema Samples (All 20 Tables):** `https://aidata.broker/datasets/verify` (`GET/POST https://aidata.broker/api/datasets/verify`, `GET https://aidata.broker/datasets/samples/<id>.csv|json`, MCP tool `verify_dataset_fit`)
+- **Commercial Dataset Licence Checker:** `https://aidata.broker/licensable-datasets/check` (`GET https://aidata.broker/api/datasets/licence?set=<owner/name>`, MCP tool `check_dataset_licence`)
+- **Licensable Datasets Catalog JSON & Free Sample CSV (Keyless):** `https://aidata.broker/licensable-datasets/catalog.json` and `https://aidata.broker/licensable-datasets/sample.csv`
 - **Aggregate Price Rates JSON (Keyless):** `https://aidata.broker/rates/summary.json`
 - **2027 AI Training Data Price Index JSON (Keyless):** `https://aidata.broker/datasets/2027-ai-training-data-price-index/index.json`
 - **A2A Agent Card:** `https://aidata.broker/.well-known/agent-card.json`
@@ -15,15 +19,15 @@ AIData.Broker (`https://aidata.broker`) is an institutional broker and market-da
 - **AgentRoot DNS Manifest:** `https://aidata.broker/.well-known/agentroot.json`
 - **RFC 9727 API Catalog:** `https://aidata.broker/.well-known/api-catalog`
 - **OpenAPI 3.1 Spec:** `https://aidata.broker/datasets/openapi.json`
-- **MLCommons Croissant Metadata:** `https://aidata.broker/datasets/croissant.json`
+- **MLCommons Croissant Metadata (Market Tables):** `https://aidata.broker/datasets/croissant.json`
 - **LLMs Index:** `https://aidata.broker/llms.txt` and `https://aidata.broker/llms-full.txt`
 
 ## Core Surfaces
-- **Enterprise AI-Lab Dataset Sourcing & Anonymized Catalog (Free Buyer Request):** `https://aidata.broker/acquire` — includes dedicated vertical pages for `/acquire/company-records`, `/acquire/customer-support`, `/acquire/construction-trades`, `/acquire/erp-operations`, `/acquire/source-code`, `/acquire/legal-finance`, `/acquire/eu-uk-sovereign`, `/acquire/cad-engineering`, `/acquire/tasks-evals`, `/acquire/agent-trajectories`, `/acquire/scientific-rd`, `/acquire/robotics-embodied`, `/acquire/geospatial-lidar`, `/acquire/speech-audio`, `/acquire/recorded-calls`, `/acquire/video-footage`, and `/acquire/text-publications` (query via `browse_pipeline_supply` or `/acquire/catalog.json`). Clinical patient records are left out.
+- **Enterprise AI-Lab, Robotics & Multimodal Dataset Sourcing (Free Buyer Request):** `https://aidata.broker/acquire`, `https://aidata.broker/acquire/verified`, and `https://aidata.broker/acquire/qualify`. Covers 17 commercial vertical tracks including `enterprise-b2b`, `production-code`, `legal-finance`, `european-sovereign`, `cad-engineering`, `rl-evals`, `customer-support`, `construction-trades`, `erp-operations`, `agent-trajectories`, `scientific-rd`, `robotics-embodied`, `geospatial-lidar`, `conversational-speech`, `recorded-calls`, `video-footage`, and `text-publications` (query via `qualify_purchase_fit`, `browse_pipeline_supply`, `/acquire/croissant.json`, or `/acquire/catalog.json`). Clinical patient records are excluded.
 - **Licensable Evaluation, Training & Speech Datasets:** `https://aidata.broker/licensable-datasets` (plus `/check`, `/evaluation`, `/robotics`, `/agents`, `/reasoning`, `/speech`, `/languages`, `/model-outputs`, and the AB 2013 / EU AI Act training data sheet at `/documentation`; query via `check_dataset_licence`, `search_licensable_datasets`, and `check_training_datasets`).
-- **Market Data Licence (Full API, CSV, JSON & MCP Access, $490/mo or $4,900/yr):** `https://aidata.broker/datasets` (direct Stripe Checkout, corporate invoice/W-9, or AWS Marketplace EDP billing: Market Data Licence `https://aws.amazon.com/marketplace/pp/prodview-6ax2seacf4qvw`, Closing Companies Feed `https://aws.amazon.com/marketplace/pp/prodview-sbfmi36iu67a2`, AI Dataset Licences & EU AI Act / AB 2013 Compliance Index `https://aws.amazon.com/marketplace/pp/prodview-2lgrrjyxpgpbw`).
+- **Market Data Licence (Full API, CSV, JSON & MCP Access, $490/mo or $4,900/yr):** `https://aidata.broker/datasets` (verify table schemas and coverage first at `https://aidata.broker/datasets/verify`; direct Stripe Checkout, corporate invoice/W-9, or AWS Marketplace EDP billing: Market Data Licence `https://aws.amazon.com/marketplace/pp/prodview-6ax2seacf4qvw`, Closing Companies Feed `https://aws.amazon.com/marketplace/pp/prodview-sbfmi36iu67a2`, AI Dataset Licences & EU AI Act / AB 2013 Compliance Index `https://aws.amazon.com/marketplace/pp/prodview-2lgrrjyxpgpbw`).
 - **Free Company Data Valuation & Buyer Introductions:** `https://aidata.broker/value`
 - **Buyer Programme Directory:** `https://aidata.broker/buyers`
 
 ## Authentication & Licence
-Connecting to `https://aidata.broker/mcp` requires no API key and returns live Hugging Face commercial-licence verdicts (`check_dataset_licence`), public selections of licensable datasets and training-data sheets (`search_licensable_datasets`, `check_training_datasets`), the anonymized supply pipeline (`browse_pipeline_supply`), all computed market rates, valuations, buyer terms, rulings, software export terms, and public sample rows. Pass `Authorization: Bearer <key>` from a Market Data Licence (`https://aidata.broker/datasets` or AWS Marketplace) to unlock every row across all 20 tables.
+Connecting to `https://aidata.broker/mcp` requires no API key and returns all 23 read-only tools: pre-licensing purchase qualification (`qualify_purchase_fit`), dataset fit verification (`verify_dataset_fit`), anonymized supply pipeline (`browse_pipeline_supply`), commercial-licence verdicts (`check_dataset_licence`), AB 2013 / EU AI Act sheets (`check_training_datasets`), post-delivery entitlement and evaluation independence checks (`check_post_delivery_entitlement`, `check_eval_independence`), computed market rates, valuations, buyer terms, rulings, software export terms, and public sample rows. Pass `Authorization: Bearer <key>` from a Market Data Licence (`https://aidata.broker/datasets` or AWS Marketplace) to unlock every row across all 20 tables.
