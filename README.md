@@ -26,7 +26,12 @@ Inspect primary-sourced market comps and value your archive free at **[aidata.br
 | Surface | Endpoint |
 |---|---|
 | Remote MCP Server (Streamable HTTP) | `https://aidata.broker/mcp` (alias: `https://aidata.broker/api/mcp`) |
-| Official MCP Registry | `broker.aidata/market` (`v2026.12.29`, 19 live tools) |
+| Official MCP Registry | `broker.aidata/market` (`v2026.12.29`, 23 live tools) |
+| Upfront-Verified Commercial Supply Catalog | `https://aidata.broker/acquire/verified` |
+| Pre-Licensing Provenance & Schema Qualifier (UI + API) | `https://aidata.broker/acquire/qualify` & `POST https://aidata.broker/api/acquire/qualify` |
+| Commercial Supply MLCommons Croissant 1.0 (Typed Schemas) | `https://aidata.broker/acquire/croissant.json` |
+| Commercial Supply Atom 1.0 / WebSub Feed | `https://aidata.broker/acquire/feed.xml` |
+| Market Data Licence Verifier & Exact-Schema Samples | `https://aidata.broker/datasets/verify` & `GET /datasets/samples/<id>.csv` |
 | Live Hugging Face Dataset Licence Check (Keyless) | `GET https://aidata.broker/api/datasets/licence?set=<owner/name>` |
 | Plain-Text AI Dataset Valuation Estimate (Keyless) | `GET https://aidata.broker/value/estimate?kind=<kind>` |
 | Licensable Datasets Catalog JSON (Keyless) | `https://aidata.broker/licensable-datasets/catalog.json` |
@@ -132,14 +137,15 @@ aidata-broker terms Slack
 
 ---
 
-## Live Tools (19 Read-Only Tools)
+## Live Tools (23 Read-Only Tools)
 
 ### Licensable Datasets, Model-Output Terms & AI Compliance
 - `check_dataset_licence` - Check any public Hugging Face dataset by name or URL (e.g. `openai/gsm8k`, `lerobot/pusht`) for commercial AI-training rights, tag-vs-README contradictions, code-only licences, upstream AI model-output limits and commercial alternatives.
 - `search_licensable_datasets` - Search 785 evaluation, training (robotics, agent trajectories, code, reasoning, maths, instruction), speech, and multilingual datasets across 405 languages by `area`, `purpose` (`test` or `train`), `made` (`people`, `model`, `robot`, `simulation`, `mixed`), `model` (e.g. `Claude`, `GPT-4`, `DeepSeek-R1`, `Llama`), `language`, `use`, `route`, and `query`, with source quotes, code-vs-data licence checks, model-output terms, and published fees (public selection free; every set with Market Data Licence).
 - `check_training_datasets` - Fill in the public source, owner, size, licence, synthetic-origin, and model-output terms fields required for California AB 2013 (Civil Code 3111) and the EU AI Act (Article 53(1)(d)) public training-data summary for any list of dataset names or Hugging Face / GitHub URLs, with an aggregated `readiness_scorecard` (and full-catalog upstream model-maker alerts with a Market Data Licence key).
 
-### Buyer Supply Discovery & Matching
+### Buyer Supply Discovery, Provenance & Matching
+- `qualify_purchase_fit` - Verify upfront commercial supply availability, standardized delivery schema fields, synthetic record format, cleaning/de-identification benchmarks, source-system export rules, US 28 CFR 202 thresholds, and AB 2013 / EU AI Act provenance readiness before requesting a quote.
 - `browse_pipeline_supply` - Browse strictly anonymized aggregate counts of introduction-consented non-clinical commercial data holders across all 17 vertical tracks (`enterprise-b2b`, `production-code`, `legal-finance`, `european-sovereign`, `cad-engineering`, `rl-evals`, `customer-support`, `construction-trades`, `erp-operations`, `agent-trajectories`, `scientific-rd`, `robotics-embodied`, `geospatial-lidar`, `conversational-speech`, `recorded-calls`, `video-footage`, `text-publications`), region (`us`, `eu`, `uk-ca`, `other`), language, industry, company size, status (`operating` or `closing`), and source systems (`Slack`, `GitHub`, `QuickBooks`, `CAD`, `ERP`, `Jira`, `Zendesk`, `Procore`), with datasheet fields and pre-filled `/acquire` links (including dedicated cohort pages `/acquire/customer-support`, `/acquire/construction-trades`, and `/acquire/erp-operations`). Never names any holder.
 - `find_lots` - Commercial data lots publicly listed across brokers' catalogues, normalised into one vocabulary.
 - `find_vendors` - AI training data, RL environment, and evaluation vendors (public selection free; full directory with Market Data Licence).
@@ -152,6 +158,9 @@ aidata-broker terms Slack
 - `rank_companies` & `compare_companies` - AI data labs, RL environment builders, and human-data companies ranked by revenue, valuation, and funding on record.
 - `search_cases` - Lawsuits, court rulings, and regulatory decisions on AI training data.
 - `list_datasets` - Catalogue of all 20 market tables, row counts, review dates, and Market Data Licence terms.
+- `verify_dataset_fit` - Pre-purchase Market Data Licence verifier checking table schemas, filtered slice counts, sparse-column caveats, Closing Companies Feed eligibility, and live public-selection compliance/watchlist dry-runs across all 20 tables.
+- `get_buyer_list_coverage` - Inspect no-route Buyer List coverage and buyer match depth by data kind and jurisdiction.
+- `check_post_delivery_entitlement` & `check_eval_independence` - Check post-delivery licensing entitlement clauses and evaluation-benchmark independence rules.
 
 ### Valuation & SaaS Export Rights
 - `value_data` & `estimate_dataset_value` - Indicative dollar valuation against sourced market prices and aggregate market benchmarks, with a pre-filled `/value` link.
@@ -163,7 +172,8 @@ aidata-broker terms Slack
 
 AIData.Broker exposes standardized machine-readable endpoints for MCP clients, A2A agents, DNS-first resolvers, and LLM crawlers:
 
-- **MCP Streamable HTTP:** `https://aidata.broker/mcp` (Official MCP Registry `broker.aidata/market` v2026.12.29, 19 tools including `browse_pipeline_supply` and `check_dataset_licence`)
+- **MCP Streamable HTTP:** `https://aidata.broker/mcp` (Official MCP Registry `broker.aidata/market` v2026.12.29, 23 tools including `qualify_purchase_fit`, `verify_dataset_fit`, `browse_pipeline_supply`, and `check_dataset_licence`)
+- **Upfront-Verified Commercial Supply Catalog & Feeds:** `https://aidata.broker/acquire/verified` | `https://aidata.broker/acquire/qualify` | `https://aidata.broker/acquire/croissant.json` | `https://aidata.broker/acquire/feed.xml`
 - **Licensable Datasets Catalog JSON & Free CSV Sample:** `https://aidata.broker/licensable-datasets/catalog.json` | `https://aidata.broker/licensable-datasets/sample.csv`
 - **Anonymized Supply Catalog JSON:** `https://aidata.broker/acquire/catalog.json`
 - **A2A Agent Card (v0.3):** `https://aidata.broker/.well-known/agent-card.json` ([A2A Directory](https://a2a.directory/agents/aidata-broker) | [A2A Registry](https://www.a2a-registry.org/agent/broker.aidata.aidatabroker))
