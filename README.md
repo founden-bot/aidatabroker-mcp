@@ -4,12 +4,24 @@
 
 Official remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server, Claude Code plugin, Gemini CLI extension, and SDK cookbooks for **[AIData.Broker](https://aidata.broker)** (`broker.aidata/market`).
 
-AIData.Broker is an institutional broker and market-data authority for commercial AI training data licensing:
+AIData.Broker is a broker for companies selling their data. It introduces owners to AI buyers and publishes market data on commercial licensing.
 - **For Post-Training, Evaluation & AI-Compliance Teams:** Check commercial licensing rights, code-versus-data licence mismatches, model-output training restrictions (GPT, Claude, Gemini, Llama, DeepSeek, Qwen, Mistral), and published fees across 785 evaluation, training, speech, and multilingual datasets at **[aidata.broker/licensable-datasets](https://aidata.broker/licensable-datasets)**, inspect the keyless catalog at **`GET /licensable-datasets/catalog.json`** or download the free real-column sample at **`GET /licensable-datasets/sample.csv`**, check any public Hugging Face dataset live at **[aidata.broker/licensable-datasets/check](https://aidata.broker/licensable-datasets/check)** (keyless **`GET /api/datasets/licence?set=owner/name`** or MCP tool **`check_dataset_licence`**), and fill in California AB 2013 & EU AI Act training data documentation at **[aidata.broker/licensable-datasets/documentation](https://aidata.broker/licensable-datasets/documentation)** or via **`search_licensable_datasets`** and **`check_training_datasets`**.
 - **For Vertical & Institutional AI Engineering Teams:** Inspect anonymized, introduction-consented non-clinical commercial supply by vertical, jurisdiction (US, EU, UK & Canada), language, industry, company size, and source system at **[aidata.broker/acquire](https://aidata.broker/acquire)** or via **`browse_pipeline_supply`** and **`GET /acquire/catalog.json`** (no buyer fee, written 9-field datasheet before transfer, anonymous until mutual NDA).
 - **For Economic Consulting, IP Valuation & Copyright Damages Teams:** Audit 1,879 sourced AI training data price observations, realized licensing deals, copyright settlements, and buyer contract clauses with primary source URLs and Wayback Machine snapshots at **[aidata.broker/comparables](https://aidata.broker/comparables)** (instant self-serve Market Data Licence at **[aidata.broker/datasets](https://aidata.broker/datasets)**).
 - **For Market Research & Benchmarking Teams:** License all 20 structured market tables (licensable datasets, sourced prices, disclosed deals, active buyer programmes, vendors, lawsuits and rulings) under the **[Market Data Licence](https://aidata.broker/datasets)** ($490/mo or $4,900/yr per organisation, instant 1-click Stripe Checkout with VAT/EIN support and immediate access to the interactive 785-dataset licensing-readiness matrix, full-catalog AB 2013 & EU AI Act compliance workbench, Q1 change watchlist, CSV/JSON files, and API/MCP key).
 - **For Commercial Data Holders:** Value your company's records, repositories, media, or RL environments free with no upload at **[aidata.broker/value](https://aidata.broker/value)** and request one-click introductions to every matching AI data buyer at no cost to the holder.
+
+## Find a dataset or value one you own
+
+**For buyers.** Choose [bookings and scheduling](https://aidata.broker/acquire/bookings-scheduling?utm_source=github&utm_medium=referral&utm_campaign=dataset_guides), [ad campaigns](https://aidata.broker/acquire/marketing-ad-ops?utm_source=github&utm_medium=referral&utm_campaign=dataset_guides), [CRM and sales operations](https://aidata.broker/acquire/crm-sales-ops?utm_source=github&utm_medium=referral&utm_campaign=dataset_guides), [ecommerce orders](https://aidata.broker/acquire/ecommerce-storefronts?utm_source=github&utm_medium=referral&utm_campaign=dataset_guides) or [internal knowledge bases](https://aidata.broker/acquire/internal-knowledge-wikis?utm_source=github&utm_medium=referral&utm_campaign=dataset_guides). Each guide explains which records to request, what rights to check and how to send an editable brief. Counts describe groups of companies that asked for introductions. Each owner still has to confirm its data fits your request.
+
+For example, to check a CRM dataset exported from HubSpot, use this read-only request. It returns a link to a draft for review and sends nothing to an owner.
+
+```sh
+curl -fsS 'https://aidata.broker/api/acquire/qualify?vertical=crm-sales-ops&systems=hubspot&language=english&format=parquet'
+```
+
+**For owners.** Start with [payments processing](https://aidata.broker/for/fintech-and-payments-companies?utm_source=github&utm_medium=referral&utm_campaign=dataset_guides), [quantitative trading software](https://aidata.broker/for/quant-and-trading-firms?utm_source=github&utm_medium=referral&utm_campaign=dataset_guides), [GPU kernels and ML systems](https://aidata.broker/for/gpu-kernel-and-ml-systems-teams?utm_source=github&utm_medium=referral&utm_campaign=dataset_guides) or [legacy enterprise software](https://aidata.broker/for/legacy-and-enterprise-software-teams?utm_source=github&utm_medium=referral&utm_campaign=dataset_guides). The guide shows what to leave out before you describe the data for a free valuation. Keep source files, credentials, customer details and transaction records off the form. You can request introductions to matching buyers from your valuation.
 
 ## Anonymized Commercial Dataset Data-Card Schemas (Q1 2027)
 
@@ -26,6 +38,7 @@ Inspect primary-sourced market comps and value your archive free at **[aidata.br
 | Surface | Endpoint |
 |---|---|
 | Remote MCP Server (Streamable HTTP) | `https://aidata.broker/mcp` (alias: `https://aidata.broker/api/mcp`) |
+| Buyer and owner discovery | `https://aidata.broker/.well-known/ai-catalog.json` |
 | Official MCP Registry | `broker.aidata/market` (`v2026.12.29`, 23 live tools) |
 | Upfront-Verified Commercial Supply Catalog | `https://aidata.broker/acquire/verified` |
 | Pre-Licensing Provenance & Schema Qualifier (UI + API) | `https://aidata.broker/acquire/qualify` & `POST https://aidata.broker/api/acquire/qualify` |
