@@ -1,0 +1,28 @@
+# AIData.Broker Documentation (Read the Docs Mirror)
+
+> AIData.Broker is a broker for companies selling their data and a primary-sourced AI training data market intelligence platform. It provides free company data valuations and buyer introductions (/value), upfront-verified commercial supply sourcing (/acquire/verified), 785 audited commercial dataset licences with California AB 2013 & EU AI Act Art. 53(1)(d) documentation (/licensable-datasets), and the self-serve Market Data Licence ($490/month or $4,900/year, instant Stripe Checkout at /datasets).
+
+## Primary Self-Serve Buyer & Compliance Endpoints
+- Market Data Licence ($490/mo or $4,900/yr, all 20 tables): https://aidata.broker/datasets
+- Pre-Licensing Schema & Sample Verifier (keyless): https://aidata.broker/datasets/verify
+- Live Hugging Face Commercial Licence Checker (keyless): https://aidata.broker/licensable-datasets/check
+- Agent Trajectory & Coding Datasets: https://aidata.broker/licensable-datasets/agents
+- Reasoning & Post-Training Datasets: https://aidata.broker/licensable-datasets/reasoning
+- Robotics & Embodied AI Datasets: https://aidata.broker/licensable-datasets/robotics
+- Expert & Litigation Licensing Comparables: https://aidata.broker/comparables
+- SEC Acquired-Data Purchase Price Allocations: https://aidata.broker/comparables/acquisitions
+- Upfront-Verified Commercial Supply Catalog: https://aidata.broker/acquire/verified
+- 2027 RL Environments Market Map (91 builders): https://aidata.broker/best/rl-environments-market-map
+
+## Primary Data-Owner Valuation Endpoint
+- Free Company Dataset Valuation & Buyer Introductions ($0 owner fee): https://aidata.broker/value
+
+## Programmatic Protocols & SDKs
+- Remote MCP Server (23 read-only tools, v2027.1.2): https://aidata.broker/mcp
+- A2A JSON-RPC 2.0 Endpoint (v0.3.0): https://aidata.broker/api/a2a
+- A2A Agent Card: https://aidata.broker/.well-known/agent-card.json
+- MCP Server Discovery: https://aidata.broker/.well-known/mcp.json
+- Canonical llms.txt: https://aidata.broker/llms.txt
+- PyPI Python CLI & SDK: https://pypi.org/project/aidata-broker/
+- GitHub MCP & Cookbooks Repo: https://github.com/founden-bot/aidatabroker-mcp
+- Universal Agent Skill: npx skills add founden-bot/aidatabroker-mcp
