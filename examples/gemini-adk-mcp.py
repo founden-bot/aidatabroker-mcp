@@ -28,7 +28,18 @@ def main() -> None:
     print(f"A2A Agent: {card.get('name')} | Endpoint: {card.get('url')}")
     client = MarketClient()
     fit = client.verify_dataset_fit(table_id="vendors", use_case="ml-dataset-sourcing")
-    print("Vendors table fit:", json.dumps({k: fit.get(k) for k in ("verdict", "matchedRowCount", "totalRowCount")}, indent=2))
+    print(
+        "Vendors table fit:",
+        json.dumps(
+            {
+                "verdict": fit.get("verdict"),
+                "verdictLabel": fit.get("verdictLabel"),
+                "verdictHeadline": fit.get("verdictHeadline"),
+                "slice": fit.get("slice"),
+            },
+            indent=2,
+        ),
+    )
     a2a = client.a2a_send("How many RL environment builders are tracked and how do we license the full table?")
     print("A2A response state:", a2a.get("result", {}).get("status", {}).get("state"))
 
