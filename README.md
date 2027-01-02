@@ -325,3 +325,6 @@ Ready-to-run examples using `pip install aidata-broker==2027.1.2`:
 - **Live Keyless Commercial Licence Verifier:** [aidata.broker/datasets/verify](https://aidata.broker/datasets/verify) (`GET https://aidata.broker/api/datasets/verify?repo=lerobot/pusht`)
 - **Curated Research Index (Are.na):** [2027 AI Training Data Licensing, Robotics & Multimodal Benchmarks](https://www.are.na/aidata-broker/2027-ai-training-data-licensing-robotics-multimodal-benchmarks)
 - **Engineering Guide (DEV.to):** [2027 Robotics Teleop, Multimodal Video & RL Dataset Licensing](https://dev.to/aidata_broker/2027-robotics-teleop-multimodal-video-rl-dataset-licensing-verified-rates-and-automated-licence-45e1)
+- **OpenML Robotics & Multimodal Benchmark Dataset:** [openml.org/d/48787](https://www.openml.org/d/48787)
+- **CI/CD Commercial Licence Audit (GitHub Actions):** [`examples/github-action-ab2013-dataset-audit.yml`](./examples/github-action-ab2013-dataset-audit.yml)
+- **n8n Workflow Template (submitted `#27440`):** [`examples/n8n-dataset-licence-verifier.json`](./examples/n8n-dataset-licence-verifier.json)
