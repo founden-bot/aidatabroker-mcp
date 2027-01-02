@@ -215,6 +215,7 @@ AIData.Broker exposes standardized machine-readable endpoints for MCP clients, A
 - **AgentRoot DNS Manifest:** `https://aidata.broker/.well-known/agentroot.json` (`_agentroot.aidata.broker` TXT)
 - **AID DNS Discovery:** `_agent.aidata.broker` TXT (`v=aid1;u=https://aidata.broker/mcp;p=mcp`)
 - **OpenAPI 3.1 & RFC 9727 Catalog:** `https://aidata.broker/datasets/openapi.json` | `https://aidata.broker/.well-known/api-catalog`
+- **Read the Docs (DR 92+ MkDocs & `llms.txt`):** [aidatabroker.readthedocs.io/en/latest/](https://aidatabroker.readthedocs.io/en/latest/) | `https://aidatabroker.readthedocs.io/en/latest/llms.txt`
 - **LLM Documentation Indexes:** `https://aidata.broker/llms.txt` | `https://aidata.broker/llms-full.txt`
 - **Reproducible Jupyter / Google Colab Notebook:** [2027-benchmarks-ab2013.ipynb](https://github.com/founden-bot/aidatabroker-mcp/blob/main/examples/2027-benchmarks-ab2013.ipynb) ([Open in Colab](https://colab.research.google.com/github/founden-bot/aidatabroker-mcp/blob/main/examples/2027-benchmarks-ab2013.ipynb))
 - **Kaggle 2027 Public Benchmark Dataset:** [2027 AI Training Data Licensing & Pricing Benchmarks](https://www.kaggle.com/datasets/aidatabroker/ai-training-data-licensing-and-pricing-benchmarks) (public CSVs: price index, company-records size bands, 134-dataset licence sample)
