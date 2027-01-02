@@ -39,7 +39,7 @@ Inspect primary-sourced market comps and value your archive free at **[aidata.br
 |---|---|
 | Remote MCP Server (Streamable HTTP) | `https://aidata.broker/mcp` (alias: `https://aidata.broker/api/mcp`) |
 | Buyer and owner discovery | `https://aidata.broker/.well-known/ai-catalog.json` |
-| Official MCP Registry | `broker.aidata/market` (`v2027.1.2`, 23 live tools) |
+| Official MCP Registry & Directories | `broker.aidata/market` (`v2027.1.2`, 23 live tools) · [mcp.tc](https://mcp.tc/i/aidata-broker) · [Glama](https://glama.ai/mcp/connectors/broker.aidata/market) |
 | Upfront-Verified Commercial Supply Catalog | `https://aidata.broker/acquire/verified` |
 | Pre-Licensing Provenance & Schema Qualifier (UI + API) | `https://aidata.broker/acquire/qualify` & `POST https://aidata.broker/api/acquire/qualify` |
 | Commercial Supply MLCommons Croissant 1.0 (Typed Schemas) | `https://aidata.broker/acquire/croissant.json` |
@@ -55,7 +55,7 @@ Inspect primary-sourced market comps and value your archive free at **[aidata.br
 | Self-Serve Buyer List Coverage (`get_buyer_list_coverage`) | `https://aidata.broker/buyer-list#coverage` |
 | Aggregate Price Rates JSON (Keyless) | `https://aidata.broker/rates/summary.json` |
 | 2027 AI Training Data Price Index JSON | `https://aidata.broker/datasets/2027-ai-training-data-price-index/index.json` |
-| A2A Agent Card | `https://aidata.broker/.well-known/agent-card.json` |
+| A2A Agent Card & JSON-RPC 2.0 Endpoint (v0.3.0) | `https://aidata.broker/.well-known/agent-card.json` -> `POST https://aidata.broker/api/a2a` (L1+L2 verified on `ip402.xyz`) |
 | Personal Agent Protocol Card | `https://aidata.broker/.well-known/poppy.json` |
 | Buyer Introductions Desk (Standard 10% Success Terms) | `https://aidata.broker/acquire/introductions` |
 | MCP Discovery Card | `https://aidata.broker/.well-known/mcp.json` |
@@ -130,6 +130,14 @@ Open **Plugins** in the sidebar, then **Add custom -> Add MCP connector**. Choos
 ### 8. ChatGPT
 Go to **Settings -> Apps & Connectors -> Advanced settings (Developer mode)**, create a connector pointing to `https://aidata.broker/mcp` with no authentication, and enable it in chat.
 
+### 8b. A2A JSON-RPC 2.0 Clients (Stateless, Zero Auth)
+Query dataset commercial licences, AB 2013 compliance, vertical supply counts, and market pricing directly over A2A v0.3.0 JSON-RPC 2.0 (`https://aidata.broker/.well-known/agent-card.json`):
+```bash
+curl -sS -X POST https://aidata.broker/api/a2a \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":"1","method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"text","text":"What commercial AI training datasets and pricing benchmarks are available?"}]}}}'
+```
+
 ### 9. Programmatic SDK Cookbooks (`examples/`)
 - **Robotics & Multimodal Dataset Licensing & Pricing Audit (Keyless Python):** [`examples/robotics-licensing-audit.py`](examples/robotics-licensing-audit.py)
 - **Browse Anonymized Supply Pipeline (Catalog JSON + MCP):** [`examples/browse-pipeline-supply.py`](examples/browse-pipeline-supply.py)
@@ -189,7 +197,8 @@ AIData.Broker exposes standardized machine-readable endpoints for MCP clients, A
 - **Upfront-Verified Commercial Supply Catalog & Feeds:** `https://aidata.broker/acquire/verified` | `https://aidata.broker/acquire/qualify` | `https://aidata.broker/acquire/croissant.json` | `https://aidata.broker/acquire/feed.xml`
 - **Licensable Datasets Catalog JSON & Free CSV Sample:** `https://aidata.broker/licensable-datasets/catalog.json` | `https://aidata.broker/licensable-datasets/sample.csv`
 - **Anonymized Supply Catalog JSON:** `https://aidata.broker/acquire/catalog.json`
-- **A2A Agent Card (v0.3):** `https://aidata.broker/.well-known/agent-card.json` ([A2A Directory](https://a2a.directory/agents/aidata-broker) | [A2A Registry](https://www.a2a-registry.org/agent/broker.aidata.aidatabroker))
+- **A2A Agent Card & JSON-RPC 2.0 Endpoint (v0.3.0):** `https://aidata.broker/.well-known/agent-card.json` -> `POST https://aidata.broker/api/a2a` (`message/send`, `tasks/get`; L1+L2 verified on `registry.ip402.xyz` `agt_66202928-9d36-4283-b6cc-5ed798d54f40` | [A2A Directory](https://a2a.directory/agents/aidata-broker) | [A2A Registry](https://www.a2a-registry.org/agent/broker.aidata.aidatabroker))
+- **MCP Community Directories:** [mcp.tc/i/aidata-broker](https://mcp.tc/i/aidata-broker) | [Glama](https://glama.ai/mcp/connectors/broker.aidata/market)
 - **AgentRoot DNS Manifest:** `https://aidata.broker/.well-known/agentroot.json` (`_agentroot.aidata.broker` TXT)
 - **AID DNS Discovery:** `_agent.aidata.broker` TXT (`v=aid1;u=https://aidata.broker/mcp;p=mcp`)
 - **OpenAPI 3.1 & RFC 9727 Catalog:** `https://aidata.broker/datasets/openapi.json` | `https://aidata.broker/.well-known/api-catalog`
