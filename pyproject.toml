@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aidata-broker"
-version = "2026.12.28"
+version = "2027.1.2"
 description = "Official Python client and CLI for AIData.Broker: AI training data market rates, anonymized Q1 commercial supply, Hugging Face licence checks, buyer terms, valuations, and self-serve buyer-list coverage via MCP."
 readme = "README.md"
 license = {text = "MIT"}
@@ -27,6 +27,8 @@ Homepage = "https://aidata.broker/mcp-server"
 "Free Valuation" = "https://aidata.broker/value"
 "Self-Serve Buyer List" = "https://aidata.broker/buyer-list"
 "Market Data Licence" = "https://aidata.broker/datasets"
+"Dataset Fit Verifier" = "https://aidata.broker/datasets/verify"
+"A2A Agent Card" = "https://aidata.broker/.well-known/agent-card.json"
 Repository = "https://github.com/founden-bot/aidatabroker-mcp"
 
 [project.scripts]
