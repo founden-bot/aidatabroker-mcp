@@ -9,6 +9,7 @@ from typing import Any, Dict, List, Optional
 
 DEFAULT_MCP_URL = "https://aidata.broker/mcp"
 DEFAULT_BASE_URL = "https://aidata.broker"
+DEFAULT_A2A_URL = "https://aidata.broker/api/a2a"
 
 
 class AIDataBrokerClient:
@@ -37,7 +38,7 @@ class AIDataBrokerClient:
         headers = {
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
-            "User-Agent": "aidata-broker-python/2026.12.28",
+            "User-Agent": "aidata-broker-python/2027.1.2",
         }
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
@@ -215,3 +216,46 @@ class AIDataBrokerClient:
     def list_datasets(self) -> Any:
         """List all structured tables, row counts, and Market Data Licence terms."""
         return self.call_tool("list_datasets", {})
+
+    def verify_dataset_fit(
+        self,
+        table: Optional[str] = None,
+        use_case: Optional[str] = None,
+        org_type: Optional[str] = None,
+    ) -> Any:
+        """Verify schema, live field fill rates, licence/closing-feed eligibility, and sample CSV/JSON URLs before licensing (keyless)."""
+        args: Dict[str, Any] = {}
+        if table:
+            args["table"] = table
+        if use_case:
+            args["use_case"] = use_case
+        if org_type:
+            args["org_type"] = org_type
+        return self.call_tool("verify_dataset_fit", args)
+
+    def a2a_send(self, prompt: str, a2a_url: str = DEFAULT_A2A_URL) -> Dict[str, Any]:
+        """Send a stateless A2A v0.3.0 JSON-RPC 2.0 message/send request to AIData.Broker (/api/a2a)."""
+        self._req_id += 1
+        payload = {
+            "jsonrpc": "2.0",
+            "id": f"py-{self._req_id}",
+            "method": "message/send",
+            "params": {
+                "message": {
+                    "role": "user",
+                    "parts": [{"kind": "text", "text": prompt}],
+                }
+            },
+        }
+        req = urllib.request.Request(
+            a2a_url.rstrip("/"),
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "User-Agent": "aidata-broker-python/2027.1.2",
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
