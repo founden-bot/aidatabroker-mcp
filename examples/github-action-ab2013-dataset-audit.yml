@@ -1,0 +1,39 @@
+# GitHub Actions: Automated Commercial AI Training Dataset & AB 2013 Licence Audit
+# Queries AIData.Broker's keyless live verifier (https://aidata.broker/api/datasets/verify)
+# before robotics, multimodal, or post-training datasets enter your commercial pipeline.
+name: AI Dataset Commercial Licence Audit
+
+on:
+  pull_request:
+    paths:
+      - 'datasets.txt'
+      - 'configs/datasets/**'
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: 'Hugging Face dataset repo or commercial spec to audit'
+        required: true
+        default: 'lerobot/pusht'
+
+jobs:
+  audit-dataset-licences:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify commercial training clearance via AIData.Broker
+        env:
+          DATASET_REPO: ${{ github.event.inputs.repo || 'lerobot/pusht' }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse
+          repo = os.environ["DATASET_REPO"]
+          url = "https://aidata.broker/api/datasets/verify?repo=" + urllib.parse.quote(repo)
+          res = json.loads(urllib.request.urlopen(url, timeout=15).read().decode())
+          print(f"Dataset: {repo}")
+          print(f"Verdict: {res.get('verdictLabel')} ({res.get('verdict')}) | Reviewed: {res.get('reviewedAt')}")
+          print(f"Headline: {res.get('verdictHeadline')}")
+          for r in res.get("reasons", [])[:5]:
+              print(" -", r)
+          print("\nFull interactive audit: https://aidata.broker/datasets/verify")
+          print("Custom commercial sourcing brief: https://aidata.broker/open-requests")
+          print("Institutional 20-table Market Data Licence ($490/mo): https://aidata.broker/datasets")
+          PY
