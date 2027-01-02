@@ -287,3 +287,19 @@ python3 tools/agent-sessions.py /path/to/agent-logs --list
 ```
 
 Browse the live MCP tools and test them online with MCP Inspector via the [Glama MCP connector listing](https://glama.ai/mcp/connectors/broker.aidata/market) or connect directly via the Official MCP Registry (`broker.aidata/market`, `https://aidata.broker/mcp`).
+## Agent Framework Examples (v2027.1.2)
+
+Ready-to-run examples using `pip install aidata-broker==2027.1.2`:
+
+- **LangChain / LangGraph tools:** [`examples/langchain-buyer-tools.py`](examples/langchain-buyer-tools.py) (keyless `/api/datasets/verify` coverage verification + `/api/a2a` market queries)
+- **Google Gemini CLI & ADK (MCP + A2A):** [`examples/gemini-adk-mcp.py`](examples/gemini-adk-mcp.py) (reads `/.well-known/agent-card.json`, verifies table coverage, and queries `/api/a2a`)
+- **Stateless A2A JSON-RPC 2.0 buyer workflow:** [`examples/a2a-jsonrpc-buyer.py`](examples/a2a-jsonrpc-buyer.py)
+- **Claude & OpenAI Agents MCP examples:** [`examples/anthropic-claude-mcp.py`](examples/anthropic-claude-mcp.py) | [`examples/openai-agents-mcp.py`](examples/openai-agents-mcp.py)
+
+## Public 2027 Benchmark Mirrors & Documentation Indexes
+
+- **Context7 (Claude Code, Cursor, Gemini CLI):** [aidatabroker-mcp](https://context7.com/founden-bot/aidatabroker-mcp) | [aidatabroker-2027-valuation-benchmarks](https://context7.com/founden-bot/aidatabroker-2027-valuation-benchmarks)
+- **Zenodo DOI (January 2027 aggregate benchmarks):** [`10.5281/zenodo.25889919`](https://doi.org/10.5281/zenodo.25889919)
+- **OpenML Aggregate Benchmark:** [Dataset #48786](https://www.openml.org/d/48786)
+- **Internet Archive:** [aidatabroker-2027-01-ai-training-data-pricing-valuation-benchmarks](https://archive.org/details/aidatabroker-2027-01-ai-training-data-pricing-valuation-benchmarks)
+- **Self-Serve Market Data Licence ($490/month or $4,900/year):** [aidata.broker/datasets](https://aidata.broker/datasets) | [Pre-licensing verifier](https://aidata.broker/datasets/verify) | [Free Q1 dataset sourcing](https://aidata.broker/acquire)
