@@ -1,7 +1,7 @@
 {
   "name": "aidata-broker",
-  "version": "2026.12.29",
-  "description": "See what AI training data sells for, verify commercial dataset provenance, rights chain, and delivery schemas, check dataset licences, and value proprietary data. 23 free read-only tools, every figure sourced. No key or account needed.",
+  "version": "2027.1.2",
+  "description": "Query 1,879 sourced AI training data prices, 785 dataset licences, 52 buyer programmes, AB 2013/EU AI Act fit verification, anonymized Q1 commercial supply, and dataset valuations via AIData.Broker MCP (23 tools) & A2A JSON-RPC 2.0.",
   "mcpServers": {
     "aidatabroker": {
       "url": "https://aidata.broker/mcp",
