@@ -93,6 +93,12 @@ With a Market Data Licence key:
 claude mcp add --transport http aidatabroker https://aidata.broker/mcp --header "Authorization: Bearer adb_your_key"
 ```
 
+### 1b. Universal Agent Skill (`skills.sh` / Claude Code / Cursor / Codex / Antigravity / Windsurf)
+Install the `ai-data-market` skill directly into any Agent Skills-compatible coding agent:
+```bash
+npx skills add founden-bot/aidatabroker-mcp
+```
+
 ### 2. Claude (Web & Desktop)
 Go to **Settings -> Connectors -> Add custom connector**, name it `AIData.Broker`, paste `https://aidata.broker/mcp`, and save.
 
@@ -145,6 +151,13 @@ curl -sS -X POST https://aidata.broker/api/a2a \
 - **OpenAI Responses API / Agents SDK:** [`examples/openai-agents-mcp.py`](examples/openai-agents-mcp.py)
 - **Zero-Dependency Python MCP Client:** [`examples/python-rates-benchmark.py`](examples/python-rates-benchmark.py)
 - **Interactive Jupyter / Google Colab Notebook:** [`examples/ai-training-data-market-benchmarks.ipynb`](examples/ai-training-data-market-benchmarks.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/aidatabroker-mcp/blob/main/examples/ai-training-data-market-benchmarks.ipynb)
+- **CrewAI (native Streamable HTTP MCP):** [`examples/crewai-dataset-sourcing.py`](examples/crewai-dataset-sourcing.py)
+- **PydanticAI (typed AB 2013 & EU AI Act audit via MCP):** [`examples/pydantic-ai-ab2013-audit.py`](examples/pydantic-ai-ab2013-audit.py)
+- **LlamaIndex (`BasicMCPClient` + `McpToolSpec`):** [`examples/llamaindex-mcp-buyer.py`](examples/llamaindex-mcp-buyer.py)
+- **Vercel AI SDK (TypeScript `@ai-sdk/mcp`):** [`examples/vercel-ai-sdk-mcp.ts`](examples/vercel-ai-sdk-mcp.ts)
+- **LangChain (`langchain-mcp-adapters`):** [`examples/langchain-buyer-tools.py`](examples/langchain-buyer-tools.py)
+- **Google Gemini ADK (MCP Toolset):** [`examples/gemini-adk-mcp.py`](examples/gemini-adk-mcp.py)
+- **A2A JSON-RPC 2.0 Buyer Client:** [`examples/a2a-jsonrpc-buyer.py`](examples/a2a-jsonrpc-buyer.py)
 - **Node.js ESM Client:** [`examples/query-mcp.mjs`](examples/query-mcp.mjs)
 
 ### 10. Python Client & CLI (`aidata-broker`)
@@ -235,7 +248,7 @@ python3 tools/ab2013-audit.py --input examples/sample-manifest.txt --fail-on bar
 Or drop the composite GitHub Action directly into `.github/workflows/training-data-audit.yml`:
 
 ```yaml
-- uses: founden-bot/aidatabroker-mcp@v2026.12.21
+- uses: founden-bot/aidatabroker-mcp@v2027.1.2
   with:
     manifest: datasets.txt
     format: markdown
