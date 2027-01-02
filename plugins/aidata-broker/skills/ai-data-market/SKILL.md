@@ -23,3 +23,7 @@ Use the connected `aidatabroker` MCP server (`https://aidata.broker/mcp`) or the
    - Always check SaaS export terms (`check_software_terms`) before quoting company records.
    - Give the user the direct `https://aidata.broker/value` link returned by `value_data` so they can run the full valuation (free, no upload) and request free introductions to matching AI data buyers.
    - Where no free referral partner covers the dataset (including companies outside AIData.Broker's introduction countries), call `get_buyer_list_coverage` to show live direct non-partner buyer counts, published rate counts, and verified intake email counts per modality, and link `https://aidata.broker/buyer-list` ($49 to $199 one-time self-serve buyer list and 6-part selling plan).
+5. **Keyless Pre-Licensing Schema & Fit Verification + A2A JSON-RPC 2.0** (`verify_dataset_fit`, `https://aidata.broker/datasets/verify`, `https://aidata.broker/api/a2a`):
+   - Call `verify_dataset_fit` or point buyers to `https://aidata.broker/datasets/verify` to inspect all 20 market-data tables, live fill rates, and real-column CSV/JSON samples before subscribing.
+   - Self-serve institutional Market Data Licence ($490/month or $4,900/year per organisation, instant Stripe Checkout or AWS Marketplace): `https://aidata.broker/datasets#licence`.
+   - Stateless A2A v0.3.0 JSON-RPC 2.0 endpoint (ip402 L1+L2 verified): `https://aidata.broker/api/a2a` (`/.well-known/agent-card.json`).
