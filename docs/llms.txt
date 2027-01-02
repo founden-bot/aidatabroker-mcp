@@ -26,3 +26,4 @@
 - PyPI Python CLI & SDK: https://pypi.org/project/aidata-broker/
 - GitHub MCP & Cookbooks Repo: https://github.com/founden-bot/aidatabroker-mcp
 - Universal Agent Skill: npx skills add founden-bot/aidatabroker-mcp
+- Robotics, Multimodal & RL Benchmarks (Read the Docs): https://aidatabroker.readthedocs.io/en/latest/robotics-and-rl-environments/
