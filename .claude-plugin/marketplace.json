@@ -5,15 +5,15 @@
     "email": "hello@aidata.broker"
   },
   "metadata": {
-    "description": "The official AIData.Broker plugin for Claude Code. See what AI training data sells for, who buys it and on what terms, whether a dataset may be used commercially, and what your own data could be worth. 19 read-only tools, each answer with its source. No key or account needed.",
-    "version": "2026.12.28"
+    "description": "The official AIData.Broker plugin for Claude Code. See what AI training data sells for, who buys it and on what terms, whether a dataset may be used commercially, and what your own data could be worth. 23 read-only tools, each answer with its source. No key or account needed.",
+    "version": "2027.1.2"
   },
   "plugins": [
     {
       "name": "aidata-broker",
       "source": "./plugins/aidata-broker",
-      "description": "See what AI training data sells for, who buys it and on what terms, whether a dataset may be used commercially, and what your own data could be worth. 19 read-only tools, each answer with its source. No key or account needed.",
-      "version": "2026.12.28",
+      "description": "See what AI training data sells for, who buys it and on what terms, whether a dataset may be used commercially, and what your own data could be worth. 23 read-only tools, each answer with its source. No key or account needed.",
+      "version": "2027.1.2",
       "author": {
         "name": "AIData.Broker",
         "email": "hello@aidata.broker"
