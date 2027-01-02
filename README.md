@@ -39,7 +39,7 @@ Inspect primary-sourced market comps and value your archive free at **[aidata.br
 |---|---|
 | Remote MCP Server (Streamable HTTP) | `https://aidata.broker/mcp` (alias: `https://aidata.broker/api/mcp`) |
 | Buyer and owner discovery | `https://aidata.broker/.well-known/ai-catalog.json` |
-| Official MCP Registry | `broker.aidata/market` (`v2026.12.29`, 23 live tools) |
+| Official MCP Registry | `broker.aidata/market` (`v2027.1.2`, 23 live tools) |
 | Upfront-Verified Commercial Supply Catalog | `https://aidata.broker/acquire/verified` |
 | Pre-Licensing Provenance & Schema Qualifier (UI + API) | `https://aidata.broker/acquire/qualify` & `POST https://aidata.broker/api/acquire/qualify` |
 | Commercial Supply MLCommons Croissant 1.0 (Typed Schemas) | `https://aidata.broker/acquire/croissant.json` |
@@ -159,14 +159,14 @@ aidata-broker terms Slack
 
 ### Buyer Supply Discovery, Provenance & Matching
 - `qualify_purchase_fit` - Verify upfront commercial supply availability, standardized delivery schema fields, synthetic record format, cleaning/de-identification benchmarks, source-system export rules, US 28 CFR 202 thresholds, and AB 2013 / EU AI Act provenance readiness before requesting a quote.
-- `browse_pipeline_supply` - Browse strictly anonymized aggregate counts of introduction-consented non-clinical commercial data holders across all 25 commercial vertical tracks (`enterprise-b2b`, `production-code`, `legal-finance`, `european-sovereign`, `cad-engineering`, `rl-evals`, `customer-support`, `construction-trades`, `erp-operations`, `payments-billing`, `product-analytics`, `recruiting-ats`, `bookings-scheduling`, `marketing-ad-ops`, `crm-sales-ops`, `ecommerce-storefronts`, `internal-knowledge-wikis`, `agent-trajectories`, `scientific-rd`, `robotics-embodied`, `geospatial-lidar`, `conversational-speech`, `recorded-calls`, `video-footage`, `text-publications`), region (`us`, `eu`, `uk-ca`, `other`), language, industry, company size, status (`operating` or `closing`), and source systems (`Slack`, `GitHub`, `QuickBooks`, `CAD`, `ERP`, `Jira`, `Zendesk`, `HubSpot`, `Notion`, `Procore`), with datasheet fields and pre-filled `/acquire` links (18 dedicated cohort buyer pages including `/acquire/payments-billing`, `/acquire/product-analytics`, `/acquire/recruiting-ats`, `/acquire/bookings-scheduling`, `/acquire/marketing-ad-ops`, `/acquire/crm-sales-ops`, `/acquire/ecommerce-storefronts`, and `/acquire/internal-knowledge-wikis`). Never names any holder.
+- `browse_pipeline_supply` - Browse strictly anonymized aggregate counts of introduction-consented non-clinical commercial data holders across all 27 commercial vertical tracks (`enterprise-b2b`, `production-code`, `legal-finance`, `european-sovereign`, `cad-engineering`, `rl-evals`, `customer-support`, `construction-trades`, `erp-operations`, `payments-billing`, `product-analytics`, `recruiting-ats`, `bookings-scheduling`, `marketing-ad-ops`, `crm-sales-ops`, `ecommerce-storefronts`, `internal-knowledge-wikis`, `agent-trajectories`, `scientific-rd`, `robotics-embodied`, `geospatial-lidar`, `conversational-speech`, `recorded-calls`, `video-footage`, `text-publications`, `non-english-multilingual`, `industrial-telemetry`), region (`us`, `eu`, `uk-ca`, `other`), language, industry, company size, status (`operating` or `closing`), and source systems (`Slack`, `GitHub`, `QuickBooks`, `CAD`, `ERP`, `Jira`, `Zendesk`, `HubSpot`, `Notion`, `Procore`), with datasheet fields and pre-filled `/acquire` links (19 dedicated cohort buyer pages including `/acquire/non-english-multilingual`, `/acquire/industrial-telemetry`, `/acquire/production-code`, `/acquire/rl-evals`, `/acquire/recorded-calls`, `/acquire/cad-engineering`, `/acquire/enterprise-b2b`, `/acquire/payments-billing`, `/acquire/product-analytics`, `/acquire/recruiting-ats`, `/acquire/bookings-scheduling`, `/acquire/marketing-ad-ops`, `/acquire/crm-sales-ops`, `/acquire/ecommerce-storefronts`, and `/acquire/internal-knowledge-wikis`). Never names any holder.
 - `find_lots` - Commercial data lots publicly listed across brokers' catalogues, normalised into one vocabulary.
 - `find_vendors` - AI training data, RL environment, and evaluation vendors (public selection free; full directory with Market Data Licence).
 - `find_buyers` & `match_ai_data_buyers` - Active AI training data buyers, what they buy, published pay ranges, eligibility rules, and payment terms.
 
 ### Market Pricing, Deals, Rankings & Legal Precedent
 - `get_market_rates` - Normalised median, middle half, and range per comparable unit across video, speech, code, text, images, robotics, and company records, split by market side.
-- `search_prices` - Individual sourced price observations with primary citations (public sample free; every row with Market Data Licence).
+- `search_prices` - Individual sourced price observations with primary citations (public sample free with `self_serve_unlock` schema verification and instant Stripe checkout links; every row with Market Data Licence).
 - `search_deals` - Disclosed AI data licensing deals with licensor, licensee, modality, term, and value (public selection free; every row with Market Data Licence).
 - `rank_companies` & `compare_companies` - AI data labs, RL environment builders, and human-data companies ranked by revenue, valuation, and funding on record.
 - `search_cases` - Lawsuits, court rulings, and regulatory decisions on AI training data.
@@ -185,7 +185,7 @@ aidata-broker terms Slack
 
 AIData.Broker exposes standardized machine-readable endpoints for MCP clients, A2A agents, DNS-first resolvers, and LLM crawlers:
 
-- **MCP Streamable HTTP:** `https://aidata.broker/mcp` (Official MCP Registry `broker.aidata/market` v2026.12.29, 23 tools including `qualify_purchase_fit`, `verify_dataset_fit`, `browse_pipeline_supply`, and `check_dataset_licence`)
+- **MCP Streamable HTTP:** `https://aidata.broker/mcp` (Official MCP Registry `broker.aidata/market` v2027.1.2, 23 tools including `qualify_purchase_fit`, `verify_dataset_fit`, `browse_pipeline_supply`, and `check_dataset_licence`)
 - **Upfront-Verified Commercial Supply Catalog & Feeds:** `https://aidata.broker/acquire/verified` | `https://aidata.broker/acquire/qualify` | `https://aidata.broker/acquire/croissant.json` | `https://aidata.broker/acquire/feed.xml`
 - **Licensable Datasets Catalog JSON & Free CSV Sample:** `https://aidata.broker/licensable-datasets/catalog.json` | `https://aidata.broker/licensable-datasets/sample.csv`
 - **Anonymized Supply Catalog JSON:** `https://aidata.broker/acquire/catalog.json`
