@@ -1,0 +1,22 @@
+site_name: AIData.Broker Documentation
+site_description: AI training data pricing benchmarks, 785 commercial dataset licence audits, California AB 2013 & EU AI Act compliance, remote MCP server, A2A JSON-RPC, and verified supply discovery.
+site_url: https://aidatabroker.readthedocs.io/en/latest/
+repo_url: https://github.com/founden-bot/aidatabroker-mcp
+repo_name: founden-bot/aidatabroker-mcp
+theme:
+  name: material
+  palette:
+    scheme: default
+    primary: indigo
+    accent: blue
+  features:
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+nav:
+  - Overview: index.md
+  - Pricing & Valuation Benchmarks: pricing-benchmarks.md
+  - Commercial Dataset Licences & AB 2013: licensable-datasets.md
+  - Verified Supply & RL Environments: verified-supply.md
+  - MCP Server, A2A & SDKs: mcp-and-a2a.md
+  - Value & License Company Data: value-your-data.md
