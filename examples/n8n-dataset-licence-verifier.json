@@ -1,0 +1,133 @@
+{
+  "name": "Verify AI Training Dataset Commercial Licences & 2027 Robotics/Multimodal Prices",
+  "nodes": [
+    {
+      "id": "note-overview",
+      "name": "Workflow Overview & Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        140,
+        80
+      ],
+      "parameters": {
+        "width": 480,
+        "height": 260,
+        "content": "## AI Training Data Licence & 2027 Pricing Verifier\n\nAutomates commercial training clearance checks (California AB 2013 & EU AI Act Art. 53(1)(d)) and live 2027 market pricing lookups for robotics, RL environments, multimodal video/audio, and code datasets via AIData.Broker's keyless public APIs (`https://aidata.broker/api/datasets/verify` and `https://aidata.broker/api/a2a`)."
+      }
+    },
+    {
+      "id": "trigger-webhook",
+      "name": "Dataset Spec Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        440
+      ],
+      "parameters": {
+        "path": "verify-ai-dataset",
+        "httpMethod": "POST",
+        "responseMode": "lastNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "validate-input",
+      "name": "Validate & Normalize Dataset Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        440
+      ],
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json || {};\nconst repo = String(body.repo || 'lerobot/pusht').trim();\nconst modality = String(body.modality || 'robotics').trim().toLowerCase();\nif (!repo || repo.length > 200) throw new Error('Invalid dataset repo/spec');\nreturn [{ json: { repo, modality, requestedAt: new Date().toISOString() } }];"
+      }
+    },
+    {
+      "id": "verify-licence",
+      "name": "Verify Commercial Licence (AIData.Broker)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        440
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://aidata.broker/api/datasets/verify",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "repo",
+              "value": "={{ $json.repo }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "fetch-a2a-benchmarks",
+      "name": "Fetch 2027 Modality Pricing (A2A JSON-RPC)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        440
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://aidata.broker/api/a2a",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: 'n8n-bench-1', method: 'message/send', params: { message: { role: 'user', parts: [{ kind: 'text', text: 'Give 2027 commercial licensing price benchmarks for ' + $('Validate & Normalize Dataset Input').item.json.modality + ' training datasets' }] } } }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Dataset Spec Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate & Normalize Dataset Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Normalize Dataset Input": {
+      "main": [
+        [
+          {
+            "node": "Verify Commercial Licence (AIData.Broker)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Commercial Licence (AIData.Broker)": {
+      "main": [
+        [
+          {
+            "node": "Fetch 2027 Modality Pricing (A2A JSON-RPC)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
