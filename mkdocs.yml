@@ -18,5 +18,6 @@ nav:
   - Pricing & Valuation Benchmarks: pricing-benchmarks.md
   - Commercial Dataset Licences & AB 2013: licensable-datasets.md
   - Verified Supply & RL Environments: verified-supply.md
+  - Robotics, Multimodal & RL Benchmarks: robotics-and-rl-environments.md
   - MCP Server, A2A & SDKs: mcp-and-a2a.md
   - Value & License Company Data: value-your-data.md
