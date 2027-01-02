@@ -317,3 +317,11 @@ Ready-to-run examples using `pip install aidata-broker==2027.1.2`:
 - **OpenML Aggregate Benchmark:** [Dataset #48786](https://www.openml.org/d/48786)
 - **Internet Archive:** [aidatabroker-2027-01-ai-training-data-pricing-valuation-benchmarks](https://archive.org/details/aidatabroker-2027-01-ai-training-data-pricing-valuation-benchmarks)
 - **Self-Serve Market Data Licence ($490/month or $4,900/year):** [aidata.broker/datasets](https://aidata.broker/datasets) | [Pre-licensing verifier](https://aidata.broker/datasets/verify) | [Free Q1 dataset sourcing](https://aidata.broker/acquire)
+
+## Robotics, Multimodal & RL Environments Resources (2027)
+
+- **Read the Docs Guide:** [Robotics, Multimodal & RL Environments Benchmarks](https://aidatabroker.readthedocs.io/en/latest/robotics-and-rl-environments/)
+- **Zenodo Archival DOI (CC BY 4.0):** [10.5281/zenodo.25896381](https://zenodo.org/records/25896381)
+- **Live Keyless Commercial Licence Verifier:** [aidata.broker/datasets/verify](https://aidata.broker/datasets/verify) (`GET https://aidata.broker/api/datasets/verify?repo=lerobot/pusht`)
+- **Curated Research Index (Are.na):** [2027 AI Training Data Licensing, Robotics & Multimodal Benchmarks](https://www.are.na/aidata-broker/2027-ai-training-data-licensing-robotics-multimodal-benchmarks)
+- **Engineering Guide (DEV.to):** [2027 Robotics Teleop, Multimodal Video & RL Dataset Licensing](https://dev.to/aidata_broker/2027-robotics-teleop-multimodal-video-rl-dataset-licensing-verified-rates-and-automated-licence-45e1)
