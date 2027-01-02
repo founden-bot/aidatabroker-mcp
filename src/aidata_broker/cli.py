@@ -55,6 +55,14 @@ def main(argv: list[str] | None = None) -> int:
     p_terms = sub.add_parser("terms", help="Check SaaS export & AI training terms")
     p_terms.add_argument("system", help="e.g. Slack, Zendesk, Salesforce, GitHub")
 
+    p_vf = sub.add_parser("verify-fit", help="Keyless pre-licensing schema, coverage & eligibility check across all 20 market tables")
+    p_vf.add_argument("--table", default=None)
+    p_vf.add_argument("--use-case", default=None)
+    p_vf.add_argument("--org-type", default=None)
+
+    p_a2a = sub.add_parser("a2a", help="Query AIData.Broker via A2A JSON-RPC 2.0 (/api/a2a)")
+    p_a2a.add_argument("prompt", help="Plain-English market, pricing, buyer, or dataset-rights query")
+
     p_call = sub.add_parser("call", help="Call any MCP tool by name with JSON arguments")
     p_call.add_argument("tool")
     p_call.add_argument("--args", default="{}", help="JSON object of arguments")
@@ -91,6 +99,10 @@ def main(argv: list[str] | None = None) -> int:
         out = client.search_deals(query=args.query, limit=args.limit)
     elif args.cmd == "terms":
         out = client.check_software_terms(args.system)
+    elif args.cmd == "verify-fit":
+        out = client.verify_dataset_fit(table=args.table, use_case=args.use_case, org_type=args.org_type)
+    elif args.cmd == "a2a":
+        out = client.a2a_send(args.prompt)
     elif args.cmd == "call":
         out = client.call_tool(args.tool, json.loads(args.args))
     else:
